@@ -46,7 +46,7 @@ jobs:
             fx-microharness/tmp/target
           key: cargo-${{ runner.os }}-${{ hashFiles('fx-microharness/Cargo.lock', 'fx-microloop/Cargo.lock', 'fx-microproxy/Cargo.lock', 'fx-microtoolbox/Cargo.lock') }}
           restore-keys: cargo-${{ runner.os }}-
-      # the runner's /Applications/Xcode.app is a link to a versioned folder, and the harness warns of a link at a path its config grants (docs/testing.md); put the real folder at that path
+      # the runner's /Applications/Xcode.app is a link to a versioned folder, and the harness warns of a link at a path its config grants (docs/sandbox-design.md); put the real folder at that path
       - name: Make Xcode.app a real folder
         run: |
           target=$(readlink /Applications/Xcode.app || true)
@@ -87,6 +87,12 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           uv python install 3.14
           ls -l "$HOME/.local/bin"
+      # the markdown-tools test runs the tool from ~/.local/bin, installed from its public repo
+      - name: Install markdown-tools
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          uv tool install git+https://github.com/fjcp-au/fx-markdown-tools@v2.11.0
+          markdown-tools --version
       # the nested seatbelt, which the sandbox tests need
       - name: Check sandbox-exec works
         run: /usr/bin/sandbox-exec -p '(version 1)(allow process-exec*)(allow file-read*)' /usr/bin/true
