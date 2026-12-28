@@ -3,6 +3,12 @@ name: ci
 # Started by hand only: Actions tab, "Run workflow".
 on:
   workflow_dispatch:
+    inputs:
+      filter:
+        description: 'Optional nextest filter expression (-E); empty runs every test'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -101,12 +107,18 @@ jobs:
       - name: Inside tests
         env:
           TMPDIR: /private/tmp/mh
+          FILTER: ${{ inputs.filter }}
         run: |
           mkdir -p "$TMPDIR"
-          cargo nextest run --workspace --locked --profile inside --features microharness-core/unix-endpoint --status-level all --final-status-level fail
+          args=()
+          if [ -n "$FILTER" ]; then args=(-E "$FILTER" --no-tests=pass); fi
+          cargo nextest run --workspace --locked --profile inside --features microharness-core/unix-endpoint --status-level all --final-status-level fail ${args[@]+"${args[@]}"}
       - name: Outside tests
         env:
           TMPDIR: /private/tmp/mh
+          FILTER: ${{ inputs.filter }}
         run: |
           mkdir -p "$TMPDIR"
-          cargo nextest run --workspace --locked --profile outside --features microharness-core/unix-endpoint --status-level all --final-status-level fail
+          args=()
+          if [ -n "$FILTER" ]; then args=(-E "$FILTER" --no-tests=pass); fi
+          cargo nextest run --workspace --locked --profile outside --features microharness-core/unix-endpoint --status-level all --final-status-level fail ${args[@]+"${args[@]}"}
