@@ -211,7 +211,9 @@ fn a_servers_tools_reach_the_model_and_its_text_and_image_results_come_back() {
     assert!(image, "the image reached the model");
     let convo = env.ms().join(".microspace/agents");
     let attached = walk(&convo).into_iter().any(|p| p.extension().is_some_and(|e| e == "png"));
-    assert!(attached, "the image is kept with the conversation");
+    // what is on disk and what the harness said, so a failure on another machine shows why
+    let on_disk = walk(&env.ms().join(".microspace"));
+    assert!(attached, "the image is kept with the conversation; files: {on_disk:?}; notices: {:?}; tool results: {:?}", client.all("notice"), client.all("tool-result"));
     assert_eq!(client.quit(), 0);
 }
 
