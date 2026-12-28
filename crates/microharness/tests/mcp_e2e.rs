@@ -209,10 +209,11 @@ fn a_servers_tools_reach_the_model_and_its_text_and_image_results_come_back() {
     // the image went to the model as an attachment, whatever the wire shape
     let image = env.model.requests().iter().any(|r| r["body"].to_string().contains("image"));
     assert!(image, "the image reached the model");
-    let convo = env.ms().join(".microspace/agents");
-    let attached = walk(&convo).into_iter().any(|p| p.extension().is_some_and(|e| e == "png"));
+    // the conversation is a package (`agents/<name>.agent/`) or in the old store (`.microspace/agents/`), by where the
+    // agent's home is: look through the whole microspace, not in one place
+    let on_disk = walk(&env.ms());
+    let attached = on_disk.iter().any(|p| p.extension().is_some_and(|e| e == "png"));
     // what is on disk and what the harness said, so a failure on another machine shows why
-    let on_disk = walk(&env.ms().join(".microspace"));
     assert!(attached, "the image is kept with the conversation; files: {on_disk:?}; notices: {:?}; tool results: {:?}", client.all("notice"), client.all("tool-result"));
     assert_eq!(client.quit(), 0);
 }
