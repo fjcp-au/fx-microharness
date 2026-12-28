@@ -46,6 +46,19 @@ jobs:
             fx-microharness/tmp/target
           key: cargo-${{ runner.os }}-${{ hashFiles('fx-microharness/Cargo.lock', 'fx-microloop/Cargo.lock', 'fx-microproxy/Cargo.lock', 'fx-microtoolbox/Cargo.lock') }}
           restore-keys: cargo-${{ runner.os }}-
+      # the runner's /Applications/Xcode.app is a link to a versioned folder, and the harness warns of a link at a path its config grants (docs/testing.md); put the real folder at that path
+      - name: Make Xcode.app a real folder
+        run: |
+          target=$(readlink /Applications/Xcode.app || true)
+          if [ -n "$target" ]; then
+            case "$target" in /*) ;; *) target="/Applications/$target" ;; esac
+            sudo rm /Applications/Xcode.app
+            sudo mv "$target" /Applications/Xcode.app
+            sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          fi
+          test ! -L /Applications/Xcode.app
+          echo "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer" >> "$GITHUB_ENV"
+          xcode-select -p
       - name: Make tmp
         run: mkdir -p tmp
       # the shared crates are pinned by a local file:// URL; on a runner it resolves to the public repo
