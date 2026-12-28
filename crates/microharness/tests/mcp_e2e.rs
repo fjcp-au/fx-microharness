@@ -212,7 +212,14 @@ fn a_servers_tools_reach_the_model_and_its_text_and_image_results_come_back() {
     // the conversation is a package (`agents/<name>.agent/`) or in the old store (`.microspace/agents/`), by where the
     // agent's home is: look through the whole microspace, not in one place
     let on_disk = walk(&env.ms());
-    let attached = on_disk.iter().any(|p| p.extension().is_some_and(|e| e == "png"));
+    // a png counts only inside a conversation store, never in the transfer folder where a refused move leaves it
+    // (the tests' package suffix may be `.agent-test`)
+    let in_store = |p: &PathBuf| {
+        let parts: Vec<String> = p.strip_prefix(env.ms()).unwrap_or(p).components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect();
+        parts.windows(2).any(|w| w[0] == ".microspace" && w[1] == "agents")
+            || parts.iter().any(|c| c.ends_with(".agent") || c.ends_with(".agent-test"))
+    };
+    let attached = on_disk.iter().any(|p| p.extension().is_some_and(|e| e == "png") && in_store(p));
     // what is on disk and what the harness said, so a failure on another machine shows why
     assert!(attached, "the image is kept with the conversation; files: {on_disk:?}; notices: {:?}; tool results: {:?}", client.all("notice"), client.all("tool-result"));
     assert_eq!(client.quit(), 0);
