@@ -1,0 +1,173 @@
+=== args
+/provider
+=== exit
+0
+=== stdout
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/safe-scripts is writable under the sandbox rules --- a model-writable safe-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/safe-scripts.local is writable under the sandbox rules --- a model-writable safe-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/unsafe-scripts is writable under the sandbox rules --- a tampered unsafe-scripts/ script could spoof a tool result or its stated purpose (it still runs sandboxed); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/unsafe-scripts.local is writable under the sandbox rules --- a tampered unsafe-scripts/ script could spoof a tool result or its stated purpose (it still runs sandboxed); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/reported-scripts is writable under the sandbox rules --- a model-writable reported-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/reported-scripts.local is writable under the sandbox rules --- a model-writable reported-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: <ROOT>/ms/.microspace/config.local.toml is writable under the sandbox rules (the rule allow files-write <ROOT>/ms/ in <ROOT>/xdg/fx-agents/microspace.local.toml) --- only the harness's own denies at the head of the chain keep a command from changing what the levels hold; close the rule]
+[WARNING: <ROOT>/ms/.microspace/config.toml is writable under the sandbox rules (the rule allow files-write <ROOT>/ms/ in <ROOT>/xdg/fx-agents/microspace.local.toml) --- only the harness's own denies at the head of the chain keep a command from changing what the levels hold; close the rule]
+  anthropic
+  anthropic-haiku
+  anthropic-opus
+  anthropic-sonnet
+  anthropic2
+  claude-code  (claude-code: not installed)
+  claude-code-opus  (claude-code: not installed)
+  claude-code-sonnet  (claude-code: not installed)
+  fake  <- active
+  fake-anthropic
+  fireworks
+  fireworks-glm
+  fireworks-glm-flash
+  z-ai
+  z-ai-glm-flashx
+Bye
+
+=== stderr
+
+=== conversations
+[
+  [
+    {
+      "kind": "session",
+      "seq": 1,
+      "at": "<TS>",
+      "mica": "<VERSION>",
+      "core": "micro",
+      "provider": "fake"
+    },
+    {
+      "kind": "notice",
+      "seq": 2,
+      "at": "<TS>",
+      "text": "  anthropic",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 3,
+      "at": "<TS>",
+      "text": "  anthropic-haiku",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 4,
+      "at": "<TS>",
+      "text": "  anthropic-opus",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 5,
+      "at": "<TS>",
+      "text": "  anthropic-sonnet",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 6,
+      "at": "<TS>",
+      "text": "  anthropic2",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 7,
+      "at": "<TS>",
+      "text": "  claude-code  (claude-code: not installed)",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 8,
+      "at": "<TS>",
+      "text": "  claude-code-opus  (claude-code: not installed)",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 9,
+      "at": "<TS>",
+      "text": "  claude-code-sonnet  (claude-code: not installed)",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 10,
+      "at": "<TS>",
+      "text": "  fake  <- active",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 11,
+      "at": "<TS>",
+      "text": "  fake-anthropic",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 12,
+      "at": "<TS>",
+      "text": "  fireworks",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 13,
+      "at": "<TS>",
+      "text": "  fireworks-glm",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 14,
+      "at": "<TS>",
+      "text": "  fireworks-glm-flash",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 15,
+      "at": "<TS>",
+      "text": "  z-ai",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 16,
+      "at": "<TS>",
+      "text": "  z-ai-glm-flashx",
+      "voice": "plain"
+    }
+  ]
+]
+=== requests
+[]
+=== tools-sent (names)
+[]
+=== usage
+[]
+=== log-events
+toolbox-identity
+toolbox-commands
+core
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+human-input

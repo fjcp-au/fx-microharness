@@ -1,0 +1,4 @@
+# The install facts for this repo; the script is the global reported install-binaries
+crates  = ["crates/microharness"]
+retired = ["fx-micro-toolbox", "fx-microcore"]
+note    = "Installed --- restart any running session to pick it up; the toolbox, the proxy, the cores and the relay install from their own repos"

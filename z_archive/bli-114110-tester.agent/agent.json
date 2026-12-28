@@ -1,0 +1,9 @@
+{
+  "format": "fx-agent",
+  "version": 1,
+  "stamp": "2026-12-10-195955+0800",
+  "name": "bli-114110-tester",
+  "role": "other",
+  "starter": "arch/2026-11-20-072555+1100",
+  "started": "2026-12-10T19:59:55+08:00"
+}

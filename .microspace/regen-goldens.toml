@@ -1,0 +1,3 @@
+# regen-goldens' facts for this repo (the script is .microspace/unsafe-scripts/regen-goldens.py): the plain call rewrites the inside profile's goldens, inside the sandbox; its -unsandboxed twin the outside profile's, outside it (the profiles of .config/nextest.toml, as release-gate.toml names them)
+inside-profile  = "inside"
+outside-profile = "outside"

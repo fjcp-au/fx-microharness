@@ -1,0 +1,318 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "run-shell",
+      "description": "run shell commands inside a macOS seatbelt sandbox: file writes only where the [toolbox] rules allow, network only through the sandbox's local proxy (the [toolbox] network rules: host and port). no approval needed --- try this first. `filter`, `head` and `tail` trim only what you get: the human sees every line live, and the exit code stays the command's own. several commands go as separate lines of `command`: they run in succession and the run stops at the first failing top-level command (an `if`/loop condition or a `&&` chain does not trigger the stop; unset the ERR trap or set -e yourself to opt out). returns exit code plus stdout/stderr. avoid interactive commands. `$/` is the file tools' notation, not the shell's: in a command use a relative path or `$MS/`. with `unsandboxed: true` the commands run directly on the host with full access instead, and the human approves each call with y/N: only when the sandboxed call failed with 'Operation not permitted' (EPERM), or when you know you need network access or writes outside the current directory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "the shell command, or several on separate lines (later lines do not run after an earlier one fails)."
+          },
+          "timeout": {
+            "type": "integer",
+            "description": "seconds to wait before the command is killed (default 60)."
+          },
+          "filter": {
+            "type": "string",
+            "description": "optional regex: you get only the output lines that match, a count of the rest, and the last 20 lines when the command fails. use it for test runs and builds (e.g. '^test result|FAILED|panicked|^error') instead of piping through grep."
+          },
+          "head": {
+            "type": "integer",
+            "description": "optional positive integer: only the first N of the output lines you would otherwise get (all of them, or the `filter` matches), with a note where lines are left out. use it instead of piping through head."
+          },
+          "tail": {
+            "type": "integer",
+            "description": "optional positive integer: only the last N of the output lines you would otherwise get (all of them, or the `filter` matches), with a note where lines are left out. use it instead of piping through tail."
+          },
+          "unsandboxed": {
+            "type": "boolean",
+            "description": "true runs the commands on the host with no sandbox, and the human must approve the call with y/N. default false (sandboxed)."
+          },
+          "direct_output": {
+            "type": "boolean",
+            "description": "true: the output goes straight to the human; you get a copy next turn."
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ask-human",
+      "description": "ask the human to do something only a human can do --- edit files, run commands, or make judgement calls. their reply comes back to you verbatim.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "string",
+            "description": "what you need the human to do or report."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "edit-file",
+      "description": "replace exact text in an existing file; far cheaper than write-file. each old_string must appear exactly once (add context to disambiguate; with `anchor`, exactly once among the anchored matches). give one old_string/new_string, or several in `edits`, applied in order in one atomic write (a failed edit writes nothing). `path` and `expected_sha` are required on every call, batch form too. the receipt returns the new sha, so edits chain without re-reading. change files with this tool, never with `sed -i`, `perl -pi` or a shell redirect: they have no sha check or receipt. to match whole lines or a line start or end, set `anchor` (no regex).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "file path (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`)."
+          },
+          "old_string": {
+            "type": "string",
+            "description": "the exact text to replace (once in the file). single-edit form."
+          },
+          "new_string": {
+            "type": "string",
+            "description": "the replacement (empty deletes). single-edit form."
+          },
+          "anchor": {
+            "type": "string",
+            "description": "where old_string must sit in its line: `line_start`, `line_end` or `whole_line` (like sed's `^` and `$`, with the exactly-once rule over those matches). single-edit form; in `edits` give it per edit."
+          },
+          "edits": {
+            "type": "array",
+            "description": "batch form: {old_string, new_string, optional anchor} edits, applied in order. not with old_string/new_string.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "old_string": {
+                  "type": "string",
+                  "description": "exact text to replace (once in the file at that point)."
+                },
+                "new_string": {
+                  "type": "string",
+                  "description": "the replacement (empty deletes)."
+                },
+                "anchor": {
+                  "type": "string",
+                  "enum": [
+                    "line_start",
+                    "line_end",
+                    "whole_line"
+                  ],
+                  "description": "where old_string must sit in its line (as the single form's anchor)."
+                }
+              },
+              "required": [
+                "old_string",
+                "new_string"
+              ]
+            }
+          },
+          "expected_sha": {
+            "type": "string",
+            "description": "sha256 prefix (12 hex) of the file's current content, from read-file or the last receipt."
+          },
+          "unsandboxed": {
+            "type": "boolean",
+            "description": "true: run on the host; the human approves each call (y/N). Only after 'Operation not permitted'"
+          }
+        },
+        "required": [
+          "path",
+          "expected_sha"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "fetch-url",
+      "description": "GET a web page or API endpoint. pages come back as markdown (JSON pretty-printed; SVG/XML verbatim); format=raw gives exact bytes. a denied host returns HTTP 403 naming the [toolbox] network rule to add to config.toml. paged like read-file.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "http/https URL (use read-file for local paths)."
+          },
+          "format": {
+            "type": "string",
+            "description": "'markdown' (default) or 'raw' (exact bytes, for SVG/XML/JSON or the HTML itself)."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "1-based first line (default 1)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "max lines (default 500, cap 2000)."
+          },
+          "save_to": {
+            "type": "string",
+            "description": "for a large result, a path, or a folder ending / (e.g. $(tmp)/): the whole result is saved there, and you get a note with the path, size and first lines (offset and limit are refused beside it)."
+          },
+          "unsandboxed": {
+            "type": "boolean",
+            "description": "true: run on the host; the human approves each call (y/N). Only after 'Operation not permitted'"
+          },
+          "direct_output": {
+            "type": "boolean",
+            "description": "true: the output goes straight to the human; you get a copy next turn."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read-binary",
+      "description": "read a binary file (image, pdf, ...) as an attachment you can see; the copy's name arrives in the `attachments` array, not the text. capped at 3.75 MiB; `meta_only` reports type, size and sha without attaching.\n\nstdout: a header line; the attached copy's NAME travels in the response's `attachments` array, resolved against the transfer directory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "file path (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`)."
+          },
+          "meta_only": {
+            "type": "boolean",
+            "description": "report type, size and sha only (default false)."
+          },
+          "unsandboxed": {
+            "type": "boolean",
+            "description": "true: run on the host; the human approves each call (y/N). Only after 'Operation not permitted'"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read-file",
+      "description": "read a text file with line numbers, up to `limit` lines from 1-based `offset`, long lines clipped, binary files detected, a paging hint when more remains. prefer it to cat, and to `sed -n` for line ranges, text around a match, or a file at a git revision.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "file path (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`)."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "1-based first line (default 1)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "max lines (default 500, cap 2000)."
+          },
+          "lines": {
+            "type": "string",
+            "description": "one or more line ranges, comma-separated, e.g. \"120-180, 300-320, 400\" (a single line) or \"900-\" (to the end); not with `offset` or `limit`; with `pattern`, only these ranges are searched; at most 2000 lines in all."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "a regular expression (Rust's regex syntax; case-sensitive, `(?i)` for not) matched line by line; each match comes back with `context` lines either side; not with `offset` or `limit`."
+          },
+          "context": {
+            "type": "integer",
+            "description": "lines either side of a `pattern` match (default 3, cap 50)."
+          },
+          "rev": {
+            "type": "string",
+            "description": "a git revision (`main`, `HEAD~2`); read the file as it is in that commit, through the repository that holds `path`, whether or not it exists in the working tree; works with `lines`, `pattern`, `offset` and `limit`; the path's read rule still applies."
+          },
+          "force": {
+            "type": "boolean",
+            "description": "return the text even when it is unchanged since your last read of this range (default false)."
+          },
+          "unsandboxed": {
+            "type": "boolean",
+            "description": "true: run on the host; the human approves each call (y/N). Only after 'Operation not permitted'"
+          },
+          "direct_output": {
+            "type": "boolean",
+            "description": "true: the output goes straight to the human; you get a copy next turn."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "write-file",
+      "description": "create or overwrite a UTF-8 text file; parent directories must exist. overwriting an existing file needs expected_sha, and a mismatch refuses the write.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "file path (absolute, relative, or rooted, e.g. `$/`, `~/`, `$(macrospace)/`, `$(tmp)/`)."
+          },
+          "content": {
+            "type": "string",
+            "description": "the full content."
+          },
+          "expected_sha": {
+            "type": "string",
+            "description": "sha256 prefix (12 hex) of the file's current content, from read-file or a receipt. required to overwrite."
+          },
+          "append": {
+            "type": "boolean",
+            "description": "append instead of overwrite (default false); the sha check covers the pre-append state."
+          },
+          "unsandboxed": {
+            "type": "boolean",
+            "description": "true: run on the host; the human approves each call (y/N). Only after 'Operation not permitted'"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "find-tools",
+      "description": "Find tools that are not loaded yet. The deferred-tools block of your instructions lists them, each with a line for when to use it. A listed tool is not callable until you find it. Give words that describe what you need, or a tool's name; the matches become callable.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "words describing what you need, or a tool's name"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "most matches to load (default 5)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  }
+]

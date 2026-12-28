@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "crates/microharness-config",
+    "crates/microharness-convos",
+    "crates/microharness-core",
+    "crates/microharness-events",
+    "crates/microharness",
+]
+
+
+[workspace.package]
+rust-version = "1.87"
+edition      = "2021"
+version      = "3.117.1"
+license      = "MIT"
+repository   = "https://github.com/fjcp-au/fx-microharness"
+
+
+[workspace.dependencies]
+# the shared crates live in fx-microprotocol (checked out in `fx-agents/`), pinned to a release tag
+microprotocol         = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-log     = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-sandbox = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-testkit = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-util    = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+
+# this workspace's own conversation store; another repo takes it by git tag: { git = "…/fx-microharness", tag = "v…" }
+microharness-config   = { path = "crates/microharness-config" }
+microharness-convos   = { path = "crates/microharness-convos" }
+microharness-events   = { path = "crates/microharness-events" }
+
+base64                = "0.23"
+libc                  = "0.2"
+native-tls            = "0.2"
+rustix                = { version = "1", default-features = false, features = ["std", "fs"] }
+regex                 = "1"
+sha2                  = "0.11"
+tempfile              = "3"
+tracing               = "0.1"
+
+serde_json            = { version = "1",                              features = ["preserve_order"            ] }
+toml                  = { version = "1",                              features = ["preserve_order"            ] }
+tracing-subscriber    = { version = "0.3",  default-features = false, features = ["registry", "std"         ] }
+ureq                  = { version = "2",    default-features = false, features = ["native-tls", "json", "gzip"] }
+uuid                  = { version = "1",                              features = ["v4"                        ] }
+
+
+# less debug info keeps the build cache small; backtraces keep file and line (the test profile inherits dev)
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+
+[profile.release]
+lto   = "thin"
+strip = true

@@ -1,0 +1,32 @@
+###################################################################
+### Your own MICA settings, on this machine: tier 2 of the config ###
+###################################################################
+#
+# Overrides the shipped defaults in microspace.toml (tier 1) key by key; a
+# microspace's $(microspace-config)/config.toml and config.local.toml override
+# this in turn. Tables merge key by key, a scalar or a list is replaced whole,
+# and [toolbox] rules here run BEFORE the shipped ones (first match wins).
+#
+# `fx-microharness --print-defaults` prints the shipped defaults, to see what
+# you're overriding. API keys never go here: they live in secrets/credentials.toml.
+format  = "fx-microspace-config"
+version = 2
+
+# Examples:
+#
+# [inference]
+# provider = "my-provider"
+#
+# [inference.providers.my-provider]
+# protocol = "anthropic-messages"
+# api-url  = "https://api.anthropic.com/v1/messages"
+# model    = "claude-opus-4-1"
+#
+# [conversation.context]
+# compact-at-tokens = 150000
+#
+# [toolbox]
+# python-path = "/absolute/path/to/python3"   # `uv python find --managed-python` prints one; without it curated .py scripts fail
+# rules = [
+#     { action = "deny", op = "files-*", path = "~/.ssh/" },
+# ]

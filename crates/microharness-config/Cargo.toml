@@ -1,0 +1,31 @@
+[package]
+name        = "microharness-config"
+description = "fx-microharness: the configuration (the tiers, the frozen config, safe mode), the anonymous-session state and the sibling executables"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+
+[features]
+# the fixtures other crates' tests lean on: a fresh testkit microspace, and the config test helpers
+test-support = ["dep:microprotocol-testkit", "dep:tempfile"]
+
+[dependencies]
+microprotocol         = { workspace = true }
+microprotocol-log     = { workspace = true }
+microprotocol-sandbox = { workspace = true }
+microprotocol-util    = { workspace = true }
+microharness-events   = { workspace = true }
+microharness-convos   = { workspace = true }
+libc          = { workspace = true }
+regex         = { workspace = true }
+serde_json    = { workspace = true }
+toml          = { workspace = true }
+tracing       = { workspace = true }
+microprotocol-testkit = { workspace = true, optional = true }
+tempfile              = { workspace = true, optional = true }
+
+[dev-dependencies]
+microprotocol-testkit = { workspace = true }
+tempfile              = { workspace = true }
+microharness-events   = { workspace = true, features = ["test-support"] }

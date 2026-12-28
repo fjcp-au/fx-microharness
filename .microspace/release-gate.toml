@@ -1,0 +1,15 @@
+# The release gate's facts for this repo; the script is the global unsafe release-gate (plain call: the inside profile, run inside the sandbox; its -unsandboxed twin: the outside profile, run outside it)
+min-lines             = 95
+inside-profile        = "inside"
+outside-profile       = "outside"
+workspace-wide        = ["Cargo.toml", "Cargo.lock"]
+version-bumps-ignored = true
+dependents            = "metadata"
+# the tests' fake model serves on a Unix socket, which only a build with the unix-endpoint feature reaches (a shipped build has it off; docs/testing.md)
+quick-args            = ["--features", "microharness-core/unix-endpoint"]
+full-args             = ["--features", "microharness-core/unix-endpoint"]
+build-first           = [
+    { name = "the micro core",    manifest = "../fx-microloop/Cargo.toml", features = ["microloop/unix-endpoint"] },
+    { name = "the toolbox",       manifest = "../fx-microtoolbox/Cargo.toml" },
+    { name = "the session proxy", manifest = "../fx-microproxy/Cargo.toml" },
+]

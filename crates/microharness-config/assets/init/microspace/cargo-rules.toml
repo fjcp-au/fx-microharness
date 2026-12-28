@@ -1,0 +1,20 @@
+
+    # Rust: let cargo build in the sandbox (`--init` adds this block because a Cargo.toml is at the root; uncomment it)
+    # Cargo's own files, read-write: downloaded crates, git checkouts and the two caches. Never all of ~/.cargo/: its bin/
+    # holds the toolchain's programs, which the sandbox may run but must not read or rewrite
+    # { action = "allow", op = "files-*",    path = "~/.cargo/registry/",      missing = "ok" },
+    # { action = "allow", op = "files-*",    path = "~/.cargo/git/",           missing = "ok" },
+    # { action = "allow", op = "files-*",    path = "~/.cargo/.package-cache", missing = "ok" },
+    # { action = "allow", op = "files-*",    path = "~/.cargo/.global-cache",  missing = "ok" },
+
+    # The toolchain (rustup's proxies read its settings and toolchains), read-only
+    # { action = "allow", op = "files-read", path = "~/.rustup/" },
+
+    # Crates.io: the sparse index and the downloads (no rule for github.com: a git dependency is fetched outside the sandbox)
+    # { action = "allow", op = "network",    host = "index.crates.io",  port = "https" },
+    # { action = "allow", op = "network",    host = "static.crates.io", port = "https" },
+
+    # The project's own files, read-write (the shipped defaults leave the rest of $/ read-only)
+    # { action = "allow", op = "files-*",    path = "$/Cargo.toml" },
+    # { action = "allow", op = "files-*",    path = "$/Cargo.lock" },
+    # { action = "allow", op = "files-*",    path = "$/crates/"    },

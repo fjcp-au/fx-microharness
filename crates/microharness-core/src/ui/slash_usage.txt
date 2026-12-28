@@ -1,0 +1,65 @@
+the slash commands, with their parameters and usage: each command's paragraph (one that opens with its name) is the description of its tool, of the same name.
+
+/provider [name|default] --- bare, list the configured providers and shorthands (the active one and the agent's pin are marked); with a name (full, or a fragment that matches exactly one), switch this agent to it and pin it there, so resuming restores it --- a provider keeps the agent's model when it has one of that name, else runs its default; a shorthand names a provider and a model together; claude-code moves the agent onto the claude core, an API provider back onto the micro core, from the next message --- the switch echo confirms the choice, report it back verbatim. `default` removes the agent's provider and model pins; the config chain applies again (/clear-provider is its old name).
+
+/model [name|default] --- bare, list the active provider's models (the active one, the pin and the default are marked); with a name (a configured model's name, id or a unique fragment, or any other id, sent to the endpoint as given), switch this agent to that model of the same provider and pin it there. `default` removes the agent's model pin; the provider's default model applies again (/clear-model is its old name).
+
+/tier [name|default] --- bare, list the tiers with the active provider's model for each (the agent's tier marked); with a name (full, or a fragment that matches exactly one), pin the agent to that tier and remove its model pin: it runs the model each provider maps to the tier, on the provider the config names (a provider pin keeps it where it is), and follows the config when that moves; a tier the provider maps no model for runs its default model, with a notice. `default` removes the agent's tier pin; its role's tier, else the config's, applies again, a provider or model pin stays (/clear-tier is its old name).
+
+/role [name|default] --- bare, show the agent's role and list the roles any level has a folder for; with a name (letters, digits, '-' and '_'), give the agent that role: its prompt takes the role's roles/NAME/ files, its tier comes from the role's config.toml when the agent has no tier pin, and the role's [tools] always adds to the config's. `default` takes the role away. called by the agent it runs once this turn's tool results are saved, ending the turn there, so call it last; the core starts again with the new prompt as the next turn begins, keeping the conversation.
+
+/claude-account [name] --- bare, list the Claude accounts with their email and last usage figures, the active one marked `*`; with a name, make it the active account, as `fx-microharness --claude-account NAME` does: every agent on Claude Code moves to it as its next turn begins, and agents held at a usage limit carry on; when the account's last figures are rejected with a reset still ahead it says work is limited until then and agents stay held. the same in any agent's transcript.
+
+/agent [target] --- bare, list the agents (the current one is marked); with a target (full directory name, stamp prefix, slug, or unique six-digit time), switch to it --- its pinned provider, if any, applies from that request on (/agents, /switch-agent, /microagents and /convo are its old names; typed, /agents keeps its verbs: new, switch, rename, delete).
+
+/agent-rename <target> <name> --- append '-{slug of name}' to the target agent's directory (`all` and `default` are reserved; /rename is short for it).
+
+/agent-delete [target] --- move an agent to the Bin, with its history (bare lists); the current one is replaced with a new agent (under a macro harness, deleting the current one ends the session instead); an agent's call deletes only itself; destructive, confirm with the human first (/delete is short for it).
+
+/context-compact --- force a context compaction of this agent now; the agent keeps its name, address, threads and worktree; called by the agent on itself it asks no y/N, and it runs once this turn's tool results are saved, ending the turn there, so call it last (/compact is short for it).
+
+/context-clear --- empty this agent's context and start it afresh, as the cold-resume gate's Clear does: the history stays in the transcript and the record, and the agent keeps its name, address, threads and worktree; called by the agent on itself it asks no y/N, and it runs once this turn's tool results are saved, ending the turn there, so call it last (/clear is short for it).
+
+/attachments [drop|shrink|restore <n>] --- bare, list the attachments in the agent's context (numbered, with type, size and pixel size); drop <n> stops sending one to the model (kept aside), shrink <n> re-encodes an image to 2000 px on its long side (original kept; a PNG or JPEG is shrunk so when stored), restore <n> undoes either --- the way out when a provider refuses an image for its size; on the claude core none of the three has an effect.
+
+/version --- show the harness version.
+
+/remember [--user|--macrospace|--local] <text> --- append one dated bullet to the microspace's MEMORY.md (the project's standing notes, loaded into the system prompt of later sessions); --user the user's, --macrospace the macrospace's, --local the microspace's MEMORY.local.md (this machine's).
+
+/file-view [--window] <path> --- show a file of this microspace to the human in a viewer beside the transcript (a diagram, an image, a PDF, an HTML page, a Markdown document); --window shows it in a new FXMacroscope window of its own instead (refused under a harness that can't); the path as the file tools take it (relative to the working directory, or absolute), an existing file inside the microspace; it shows the file to the human and to no model, so the result is only a confirmation that FXMacroscope was asked, not that it showed the file; neither shows on the phone; only the human can close a viewer; refused with a reason where no viewer can open (a plain terminal: viewers need the macro harness).
+
+/file-edit <path> --- open a text file of this microspace in an editor beside the transcript, for the human to edit (UTF-8 text, up to 5 MB); the path as for /file-view; you never see or type into the editor, and only the human closes it; while it is open, an edit-file or write-file result on that file says so, and the human's edits save within a second, so read the file again before editing it further; refused with a reason where no editor can open (a plain terminal: editors need the macro harness).
+
+/agent-restart [--agent AGENT [--force]] [reason] --- with --agent, restart another agent under FXMacroscope (an agent you started at once, any other after the user's y/N; its turn is cut and its shell commands stop; --force restarts a child whose shells run commands); without it, end this session after the turn's reply and start it again on the same agent (to pick up a new release, a changed config or a rebuilt tool); the echo names the version and provider it came back on, the next turn starts with a note that it restarted and why; one within a minute of the last is refused; it runs once this turn ends, so call it last (/restart is short for it).
+
+/star-on and /star-off --- star or unstar this agent (no argument): a starred agent lists first in its group in a front end's navigation column; the setting is the agent's own, kept in its meta.json, and a human stars an agent by asking it to: call them only when the human asks, never unprompted, as a star reorders their navigation column.
+
+/stay-awake-on and /stay-awake-off --- keep this agent awake, or let it sleep again (no argument): while the flag is set, a front end's pause and blank Enters do not make the agent asleep (`away`); the setting is the agent's own, kept in its meta.json as `"stay-awake": true` (absent means it may sleep) and sent in `meta-changed`. call them only when the human asks, never unprompted.
+
+/emergency-on and /emergency-off [NAME|CODE/NAME|all]... --- switch this agent (no argument) to the emergency provider (`[inference] emergency-provider`), or back to the provider it ran on: nothing switches by itself, and the next turn runs on the new provider, with the conversation resent there. with names (an agent's name or its CODE/NAME address) or `all`, the macro harness switches those agents, under FXMacroscope, and answers with one outcome each (`switched`, `already`, `not-switched`, `refused`); the agent that is asked switches itself here. `/provider` (a name or `default`) ends the override; `/model` is refused while it is on. call them only when the human asks, never unprompted: a switch resends the whole conversation to another provider.
+
+the macro harness's commands, under FXMacroscope (each is listed as a tool only when the harness offers it; elsewhere it says it needs FXMacroscope); agents are named CODE/NAME, or NAME in this microspace, and the harness checks who may do what:
+
+/microspace-list --- list this macrospace's microspaces.
+
+/microspace-new [--mail CODE] FOLDER --- make a new microspace at FOLDER (relative to the macrospace's root), with a mailbox of code CODE when given.
+
+/agent-sleep [AGENT] and /agent-sleep-idle [MICROSPACE] --- put an agent (this one when bare) to sleep until a message wakes it; or every idle agent of a microspace (this one when bare) but this agent, saying which went to sleep and which stayed awake, and why.
+
+/agent-wake AGENT --- wake a sleeping agent.
+
+/agent-archive AGENT --- archive an agent of this microspace into z_archive/ (it can be moved back in Finder); it must be inactive or stopped, not starred and not the mail recipient; mail it kept is archived with it, other waiting mail goes to the mail recipient.
+
+/mail-recipient [AGENT] --- make an agent of this microspace (this one when bare) the one that gets its mail.
+
+/agent-relink AGENT [FILE] --- link an agent to FILE (relative to its microspace's root), so it becomes that file's agent; without FILE, repair the agent's broken link.
+
+/mail-deliver and /mail-mover-restart --- have this macrospace's mail mover deliver now, or restart it.
+
+/resume-start [AGENT] --- start an agent the Resumer holds (queued or held), now, past its pace, the heat and the pacer; without AGENT, start all of them (they then wait for the heat and the pacer). only on the user's word, never in night mode; he answers y/N on every call.
+
+/send-command AGENT... provider|model|tier NAME --- send other agents (never this one, and never `all`) `/provider NAME`, `/model NAME` or `/tier NAME` (`default` removes the pin): each runs it at its next prompt, as if typed, past a stop and a usage limit, and says who sent it; a move off the limit's provider lifts the limit. the harness answers with one outcome each (`sent`, `not-active`, `not-here`, `too-old`, `refused`). use it when an account is at its limit, say.
+
+/red-alert [TOPIC|status|off] (also /redalert, /stop-everything, /stopeverything, /big-red-button, /bigredbutton; the shortest prefixes /red, /sto and /bi work) --- the user's own command: declare a Red Alert for TOPIC (while one is on, urgent mail has no cap; an alert already on keeps its start time and takes the new topic), end it with `off` (says how long it lasted), say whether one is on with `status` (a bare command declares, with the line as typed); it writes `~/.local/state/fx-agents/red-alert.toml` (topic, start, who), which an agent cannot write.
+
+the human's own commands are refused to an agent, by name or alias: /agent-new (/new: start a new agent and switch to it, the old one kept) the quit synonyms (/quit /exit /bye /goodbye), /mcp-login NAME and /mcp-logout NAME (sign in to, or out of, an MCP server, through FXMacroscope), and /red-alert (declare or end a Red Alert): ask the human. an ambiguous or unknown fragment is an error result naming the commands.

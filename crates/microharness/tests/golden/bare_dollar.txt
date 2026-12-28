@@ -1,0 +1,61 @@
+=== args
+$
+=== exit
+0
+=== stdout
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/safe-scripts is writable under the sandbox rules --- a model-writable safe-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/safe-scripts.local is writable under the sandbox rules --- a model-writable safe-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/unsafe-scripts is writable under the sandbox rules --- a tampered unsafe-scripts/ script could spoof a tool result or its stated purpose (it still runs sandboxed); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/unsafe-scripts.local is writable under the sandbox rules --- a tampered unsafe-scripts/ script could spoof a tool result or its stated purpose (it still runs sandboxed); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/reported-scripts is writable under the sandbox rules --- a model-writable reported-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/reported-scripts.local is writable under the sandbox rules --- a model-writable reported-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: <ROOT>/ms/.microspace/config.local.toml is writable under the sandbox rules (the rule allow files-write <ROOT>/ms/ in <ROOT>/xdg/fx-agents/microspace.local.toml) --- only the harness's own denies at the head of the chain keep a command from changing what the levels hold; close the rule]
+[WARNING: <ROOT>/ms/.microspace/config.toml is writable under the sandbox rules (the rule allow files-write <ROOT>/ms/ in <ROOT>/xdg/fx-agents/microspace.local.toml) --- only the harness's own denies at the head of the chain keep a command from changing what the levels hold; close the rule]
+[usage: $command runs it in zsh; $$command also adds it and its output to the conversation]
+Bye
+
+=== stderr
+
+=== conversations
+[
+  [
+    {
+      "kind": "session",
+      "seq": 1,
+      "at": "<TS>",
+      "mica": "<VERSION>",
+      "core": "micro",
+      "provider": "fake"
+    },
+    {
+      "kind": "notice",
+      "seq": 2,
+      "at": "<TS>",
+      "text": "[usage: $command runs it in zsh; $$command also adds it and its output to the conversation]",
+      "voice": "harness"
+    }
+  ]
+]
+=== requests
+[]
+=== tools-sent (names)
+[]
+=== usage
+[]
+=== log-events
+toolbox-identity
+toolbox-commands
+core
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+human-input

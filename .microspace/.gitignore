@@ -1,0 +1,13 @@
+/config.local.toml
+/secrets/
+/claude/
+/MEMORY.local.md
+/rules.local/
+/skills.local/
+/AGENTS.local.md
+/SYSTEM-PROMPT.local.md
+/safe-scripts.local/
+/unsafe-scripts.local/
+/reported-scripts.local/
+/agents/
+/schedules.json*

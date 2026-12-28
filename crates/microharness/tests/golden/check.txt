@@ -1,0 +1,78 @@
+=== args
+--check
+=== exit
+2
+=== stdout
+provider: fake
+model: fake-model
+installer links: AGENTS.md microspace.toml SYSTEM-PROMPT.md rules skills safe-scripts unsafe-scripts
+not linked: <ROOT>/xdg/fx-agents/microspace.toml is a regular file; a microskills install links it
+not linked: <ROOT>/xdg/fx-agents/SYSTEM-PROMPT.md is a regular file; a microskills install links it
+env not passed to sandboxed children (not on env-default or env-pass): <names>
+
+Levels:
+  | asset         | user                                   | macrospace | microspace  |
+  | ------------- | -------------------------------------- | ---------- | ----------- |
+  | config        | microspace.toml, microspace.local.toml | -          | config.toml |
+  | instructions  | -                                      | -          | -           |
+  | memory        | -                                      | -          | -           |
+  | system prompt | SYSTEM-PROMPT.md                       | -          | -           |
+  | rules         | -                                      | -          | -           |
+  | skills        | -                                      | -          | -           |
+  | scripts       | -                                      | -          | 1           |
+
+Prompt:
+  <ROOT>/xdg/fx-agents/SYSTEM-PROMPT.md --- user, sha b6a8f7c34362, 121 lines
+    $(user-config)/SYSTEM-PROMPT.local.md --- missing
+    $(macrospace-config)/SYSTEM-PROMPT.local.md --- missing
+    $(microspace-config)/SYSTEM-PROMPT.local.md --- missing
+    $(user-config)/AGENTS.md --- missing
+    $(user-config)/AGENTS.local.md --- missing
+    $(macrospace-config)/AGENTS.md --- missing
+    $(macrospace-config)/AGENTS.local.md --- missing
+    $(microspace-config)/AGENTS.md --- missing
+    $/AGENTS.md --- missing
+    $(microspace-config)/AGENTS.local.md --- missing
+    @rules $(user-config)/rules $(user-config)/rules.local --- missing
+    @rules $(macrospace-config)/rules $(macrospace-config)/rules.local --- missing
+    @rules $(microspace-config)/rules $(microspace-config)/rules.local --- missing
+    @skills $(user-config)/skills $(user-config)/skills.local --- missing
+    @skills $(macrospace-config)/skills $(macrospace-config)/skills.local --- missing
+    @skills $(microspace-config)/skills $(microspace-config)/skills.local --- missing
+    $(role) lines --- no role (the agent has none)
+    $(user-config)/MEMORY.md --- missing
+    $(user-config)/MEMORY.local.md --- missing
+    $(macrospace-config)/MEMORY.md --- missing
+    $(macrospace-config)/MEMORY.local.md --- missing
+    $(microspace-config)/MEMORY.md --- missing
+    $(microspace-config)/MEMORY.local.md --- missing
+
+[92m[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/safe-scripts is writable under the sandbox rules (a safe-scripts escape)][0m
+
+[92m[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/safe-scripts.local is writable under the sandbox rules (a safe-scripts escape)][0m
+
+[92m[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/unsafe-scripts is writable under the sandbox rules (a tool-spoof risk)][0m
+
+[92m[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/unsafe-scripts.local is writable under the sandbox rules (a tool-spoof risk)][0m
+
+[92m[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/reported-scripts is writable under the sandbox rules (a reported-scripts escape)][0m
+
+[92m[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/reported-scripts.local is writable under the sandbox rules (a reported-scripts escape)][0m
+
+[92m[WARNING: <ROOT>/ms/.microspace/config.local.toml is writable under the sandbox rules (the rule allow files-write <ROOT>/ms/ in <ROOT>/xdg/fx-agents/microspace.local.toml)][0m
+
+[92m[WARNING: <ROOT>/ms/.microspace/config.toml is writable under the sandbox rules (the rule allow files-write <ROOT>/ms/ in <ROOT>/xdg/fx-agents/microspace.local.toml)][0m
+--check: 8 finding(s): 0 fatal, 8 degradation(s)
+
+=== stderr
+
+=== conversations
+[]
+=== requests
+[]
+=== tools-sent (names)
+[]
+=== usage
+[]
+=== log-events
+

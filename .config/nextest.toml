@@ -1,0 +1,160 @@
+# Where the tests run (docs/testing.md has the reasons). Two profiles partition every test of the workspace: `inside`
+# runs inside MICA's sandbox (no localhost bind, no pty, no nested seatbelt, no read of ~/.cargo/bin), and `outside` runs
+# what cannot, outside the sandbox, behind the user's y/N (release-gate with unsandboxed: true). A test runs outside the sandbox by
+# being named in the one filter below, repeated verbatim in both profiles (inside takes its complement); everything not
+# named runs inside the sandbox, so a new test starts there and fails there if it needs to run outside, until it is named here.
+# The release gate checks the partition itself (a test in neither profile fails, one in both warns).
+# Both profiles run with the cargo feature `microharness-core/unix-endpoint` (the gate's quick-args and full-args): the
+# tests' fake model serves on a Unix socket, which only a build with that feature reaches.
+
+[profile.ci]
+slow-timeout   = { period = "30s", terminate-after = 4 }
+fail-fast      = false
+failure-output = "immediate-final"
+
+[profile.inside]
+inherits       = "ci"
+default-filter = '''
+not (
+  binary_id(microharness::mcp_e2e)
+  | binary_id(microharness::shipped_reads)
+  | (binary_id(microharness-config) & (
+      test(=config::toolbox::tests::a_deny_ahead_of_an_ok_at_a_secret_still_decides_after_the_hoist)
+      | test(=config::toolbox::tests::an_ok_allow_under_a_tail_is_hoisted_and_a_broad_one_leaves_the_denies_ahead_of_it_standing)
+      | test(=config::toolbox::tests::the_shipped_rules_and_the_init_template_keep_the_concept_s_domains)
+  ))
+  | (binary_id(microharness-core) & (
+      test(=conversation::rules::recipe::tests::an_include_never_reads_a_secret_whatever_the_allows_say)
+  ))
+  | (binary_id(microharness::api_log_console) & (
+      test(=test_main_intercepts_a_leading_set_title)
+  ))
+  | (binary_id(microharness::attachments) & (
+      test(=resize_fits_the_long_side_with_the_real_sips)
+  ))
+  | (binary_id(microharness::cli_a) & (
+      test(=main_a_harness_rule_denies_the_provider_host)
+      | test(=main_a_provider_host_needs_no_toolbox_rule)
+      | test(=main_dispatches_fetch_url)
+      | test(=main_says_nothing_about_a_working_network_proxy)
+      | test(=main_set_title_fast_exit)
+      | test(=main_the_gate_says_where_an_unsandboxed_calls_network_goes)
+      | test(=main_tools_get_the_conversation_and_a_switch_moves_them)
+      | test(=startup_warnings_stay_silent_when_clean)
+  ))
+  | (binary_id(microharness::cores) & (
+      test(=a_big_conversation_left_idle_is_compacted_once_before_its_cache_expires)
+      | test(=a_claude_code_table_s_effort_reaches_the_claude_core)
+      | test(=a_resumed_conversation_keeps_the_core_provider_put_it_on)
+      | test(=a_session_without_a_key_starts_says_so_and_switches_to_claude_code)
+      | test(=a_small_conversation_left_idle_is_not_compacted)
+      | test(=idle_compaction_switched_off_never_runs)
+      | test(=provider_moves_a_conversation_between_cores_both_ways)
+      | test(=the_claude_core_cancelling_a_slow_mcp_call_frees_the_server)
+      | test(=the_claude_core_defaults_to_opus_5_5)
+      | test(=the_claude_core_gets_the_relay_the_proxy_and_its_own_cwd)
+      | test(=the_claude_core_lists_and_calls_an_mcp_servers_tools)
+      | test(=the_claude_core_needs_its_relay)
+      | test(=the_claude_core_s_call_to_a_per_call_server_waits_for_the_human)
+      | test(=the_claude_core_starts_in_the_launch_s_cwd)
+      | test(=the_micro_core_reaches_its_provider_through_the_session_proxy)
+  ))
+  | (binary_id(microharness::jsonl_mode) & (
+      test(=a_running_command_s_output_streams_under_its_call_and_a_late_watcher_gets_the_tail)
+      | test(=after_a_live_rename_the_next_tool_call_sees_the_new_agent_name_and_the_same_tmp)
+      | test(=an_agent_opens_an_editor_and_its_write_to_the_open_file_is_noted)
+      | test(=an_urgent_mail_line_rides_on_the_next_tool_result_and_shows_as_a_notice)
+      | test(=the_hello_comes_first_and_startup_notices_are_events)
+  ))
+  | (binary_id(microharness::scenarios) & (
+      test(=rule_on_demand)
+  ))
+  | (binary_id(microharness::tools) & (
+      test(=test_sandboxed_child_allowed_inside_the_chain)
+      | test(=test_sandboxed_child_denied_outside_the_chain)
+      | test(=test_sandboxed_child_write_denial_reports_eperm)
+      | test(=test_sandboxed_curated_script_runs_under_the_seatbelt)
+      | test(=test_session_proxy_enforces_for_a_sandboxed_child_and_reports_the_denial)
+      | test(=outside_the_claude_transcripts_stay_unreadable_with_the_shipped_defaults)
+  ))
+  | (binary_id(microharness::claude_account_paths) & (
+      test(=outside_add_links_the_account_s_projects_to_the_shared_folder_and_remove_keeps_the_sessions)
+      | test(=outside_remove_leaves_an_account_whose_projects_is_a_real_folder)
+  ))
+)
+'''
+
+[profile.outside]
+inherits       = "ci"
+default-filter = '''
+  binary_id(microharness::mcp_e2e)
+  | binary_id(microharness::shipped_reads)
+  | (binary_id(microharness-config) & (
+      test(=config::toolbox::tests::a_deny_ahead_of_an_ok_at_a_secret_still_decides_after_the_hoist)
+      | test(=config::toolbox::tests::an_ok_allow_under_a_tail_is_hoisted_and_a_broad_one_leaves_the_denies_ahead_of_it_standing)
+      | test(=config::toolbox::tests::the_shipped_rules_and_the_init_template_keep_the_concept_s_domains)
+  ))
+  | (binary_id(microharness-core) & (
+      test(=conversation::rules::recipe::tests::an_include_never_reads_a_secret_whatever_the_allows_say)
+  ))
+  | (binary_id(microharness::api_log_console) & (
+      test(=test_main_intercepts_a_leading_set_title)
+  ))
+  | (binary_id(microharness::attachments) & (
+      test(=resize_fits_the_long_side_with_the_real_sips)
+  ))
+  | (binary_id(microharness::cli_a) & (
+      test(=main_a_harness_rule_denies_the_provider_host)
+      | test(=main_a_provider_host_needs_no_toolbox_rule)
+      | test(=main_dispatches_fetch_url)
+      | test(=main_says_nothing_about_a_working_network_proxy)
+      | test(=main_set_title_fast_exit)
+      | test(=main_the_gate_says_where_an_unsandboxed_calls_network_goes)
+      | test(=main_tools_get_the_conversation_and_a_switch_moves_them)
+      | test(=startup_warnings_stay_silent_when_clean)
+  ))
+  | (binary_id(microharness::cores) & (
+      test(=a_big_conversation_left_idle_is_compacted_once_before_its_cache_expires)
+      | test(=a_claude_code_table_s_effort_reaches_the_claude_core)
+      | test(=a_resumed_conversation_keeps_the_core_provider_put_it_on)
+      | test(=a_session_without_a_key_starts_says_so_and_switches_to_claude_code)
+      | test(=a_small_conversation_left_idle_is_not_compacted)
+      | test(=idle_compaction_switched_off_never_runs)
+      | test(=provider_moves_a_conversation_between_cores_both_ways)
+      | test(=the_claude_core_cancelling_a_slow_mcp_call_frees_the_server)
+      | test(=the_claude_core_defaults_to_opus_5_5)
+      | test(=the_claude_core_gets_the_relay_the_proxy_and_its_own_cwd)
+      | test(=the_claude_core_lists_and_calls_an_mcp_servers_tools)
+      | test(=the_claude_core_needs_its_relay)
+      | test(=the_claude_core_s_call_to_a_per_call_server_waits_for_the_human)
+      | test(=the_claude_core_starts_in_the_launch_s_cwd)
+      | test(=the_micro_core_reaches_its_provider_through_the_session_proxy)
+  ))
+  | (binary_id(microharness::jsonl_mode) & (
+      test(=a_running_command_s_output_streams_under_its_call_and_a_late_watcher_gets_the_tail)
+      | test(=after_a_live_rename_the_next_tool_call_sees_the_new_agent_name_and_the_same_tmp)
+      | test(=an_agent_opens_an_editor_and_its_write_to_the_open_file_is_noted)
+      | test(=an_urgent_mail_line_rides_on_the_next_tool_result_and_shows_as_a_notice)
+      | test(=the_hello_comes_first_and_startup_notices_are_events)
+  ))
+  | (binary_id(microharness::scenarios) & (
+      test(=rule_on_demand)
+  ))
+  | (binary_id(microharness::tools) & (
+      test(=test_sandboxed_child_allowed_inside_the_chain)
+      | test(=test_sandboxed_child_denied_outside_the_chain)
+      | test(=test_sandboxed_child_write_denial_reports_eperm)
+      | test(=test_sandboxed_curated_script_runs_under_the_seatbelt)
+      | test(=test_session_proxy_enforces_for_a_sandboxed_child_and_reports_the_denial)
+      | test(=outside_the_claude_transcripts_stay_unreadable_with_the_shipped_defaults)
+  ))
+  | (binary_id(microharness::claude_account_paths) & (
+      test(=outside_add_links_the_account_s_projects_to_the_shared_folder_and_remove_keeps_the_sessions)
+      | test(=outside_remove_leaves_an_account_whose_projects_is_a_real_folder)
+  ))
+'''
+
+# the shipped reads' rows build a crate and a Swift package from cold: more time than the rest
+[[profile.outside.overrides]]
+filter       = 'binary_id(microharness::shipped_reads)'
+slow-timeout = { period = "60s", terminate-after = 10 }

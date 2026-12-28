@@ -1,0 +1,20 @@
+=== args
+--export-env
+=== exit
+0
+=== stdout
+export TMPDIR=<ROOT>/ms/tmp/
+export UV_CACHE_DIR=<ROOT>/ms/tmp/uv-cache/
+
+=== stderr
+
+=== conversations
+[]
+=== requests
+[]
+=== tools-sent (names)
+[]
+=== usage
+[]
+=== log-events
+

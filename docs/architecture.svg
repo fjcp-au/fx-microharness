@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="790" viewBox="0 0 840 790" role="img">
+  <title>fx-microharness (MICA) — high-level architecture</title>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#3a6ea5"/>
+    </marker>
+    <marker id="arrs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M10,0 L0,5 L10,10 Z" fill="#3a6ea5"/>
+    </marker>
+  </defs>
+
+  <style>
+    text   { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #3a6ea5; }
+    .t     { font-size: 13px;   font-weight: 600; text-anchor: middle; }
+    .tw    { font-size: 13px;   font-weight: 600; text-anchor: middle; fill: #ffffff; }
+    .box   { fill: #ffffff; stroke: #3a6ea5; stroke-width: 1.4; }
+    .mica  { fill: #3a6ea5; stroke: #3a6ea5; stroke-width: 1.4; }
+    .flow  { stroke: #3a6ea5; stroke-width: 1.6; fill: none; }
+    .zone  { stroke: #3a6ea5; stroke-width: 2; fill: none; stroke-dasharray: 0.1 6; stroke-linecap: round; }
+    .zl    { font-size: 12px;   font-style: italic; font-weight: 600; text-anchor: start; }
+  </style>
+
+  <rect width="840" height="790" fill="#ffffff"/>
+
+  <text x="40" y="46" font-size="17" font-weight="700">fx-microharness (MICA) — high-level architecture</text>
+
+  <!-- Human -->
+  <g transform="translate(234,80)">
+    <rect class="box" width="160" height="52" rx="10"/>
+    <text class="t" x="80" y="32">Human</text>
+  </g>
+  <line class="flow" x1="314" y1="132" x2="314" y2="180" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+
+  <!-- terminal emulator -->
+  <g transform="translate(234,180)">
+    <rect class="box" width="160" height="52" rx="10"/>
+    <text class="t" x="80" y="32">Terminal emulator</text>
+  </g>
+  <line class="flow" x1="314" y1="232" x2="314" y2="296" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+
+  <!-- the terminal UI: its own process and repository (fx-microscope,
+       phases 6 and 7); it resolves the core beside itself and spawns it
+       on the JSONL wire -->
+  <g transform="translate(234,296)">
+    <rect class="mica" width="160" height="52" rx="10"/>
+    <text class="tw" x="80" y="32">fx-microscope</text>
+  </g>
+
+  <line class="flow" x1="314" y1="348" x2="314" y2="460" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+
+  <!-- ============ this repository: the agent core alone ============ -->
+  <rect class="zone" x="188" y="446" width="244" height="80" rx="14"/>
+  <text class="zl" x="188" y="438">this repo</text>
+
+  <!-- agent core: the shipped binary (microharness) running the microharness-core
+       library; every session runs the core's own entry, UI or not -->
+  <g transform="translate(234,460)">
+    <rect class="mica" width="160" height="52" rx="10"/>
+    <text class="tw" x="80" y="32">fx-microharness</text>
+  </g>
+  <line class="flow" x1="314" y1="512" x2="314" y2="564" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+
+  <!-- toolbox: its own repository (fx-microtoolbox); long-lived, one per
+       session; it spawns every tool -->
+  <rect class="zone" x="188" y="548" width="244" height="80" rx="14"/>
+  <text class="zl" x="188" y="541">own repo</text>
+  <g transform="translate(234,564)">
+    <rect class="mica" width="160" height="52" rx="10"/>
+    <text class="tw" x="80" y="32">fx-microtoolbox</text>
+  </g>
+  <line class="flow" x1="314" y1="616" x2="314" y2="668" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+
+  <!-- session proxy: its own process and its own repository (fx-microproxy),
+       one per session, spawned by the harness beside the toolbox (its rules go
+       in, its ports and reports come back); the only network way out of the
+       sandbox -->
+  <rect class="zone" x="444" y="548" width="192" height="80" rx="14"/>
+  <text class="zl" x="444" y="541">own repo</text>
+  <g transform="translate(460,564)">
+    <rect class="mica" width="160" height="52" rx="10"/>
+    <text class="tw" x="80" y="25">fx-microproxy</text>
+    <text class="tw" x="80" y="42" font-size="11" font-weight="400">session proxy</text>
+  </g>
+  <path class="flow" d="M394,486 H540 V564" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+
+  <!-- the sandbox: a dotted boundary around the tool; the only ways across
+       it are the toolbox above (spawning) and the proxy (egress) -->
+  <rect class="zone" x="216" y="650" width="196" height="84" rx="12"/>
+  <text class="zl" x="216" y="642">sandbox</text>
+
+  <!-- the tool: whatever a tool call runs, inside the sandbox; its
+       network traffic goes through the proxy -->
+  <g transform="translate(234,668)">
+    <rect class="box" width="160" height="52" rx="10"/>
+    <text class="t" x="80" y="32">Tool</text>
+  </g>
+  <path class="flow" d="M394,694 H540 V616" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+
+  <!-- LLM provider: centre-aligned with Public internet (x=738); the core
+       runs in a seatbelt of its own, so its requests leave through the
+       proxy too -->
+  <g transform="translate(658,520)">
+    <rect class="box" width="160" height="52" rx="10"/>
+    <text class="t" x="80" y="32">LLM provider</text>
+  </g>
+  <path class="flow" d="M620,578 H646 V546 H658" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+
+  <!-- public internet: reached only through the proxy -->
+  <ellipse cx="738" cy="636" rx="80" ry="26" fill="#ffffff" stroke="#3a6ea5" stroke-width="1.4"/>
+  <text class="t" x="738" y="641">Public internet</text>
+  <path class="flow" d="M620,602 H646 V636 H658" marker-start="url(#arrs)" marker-end="url(#arr)"/>
+</svg>

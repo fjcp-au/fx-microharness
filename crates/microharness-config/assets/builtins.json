@@ -1,0 +1,174 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "run-shell",
+      "description": "run shell commands inside a macOS seatbelt sandbox: file writes only where the [toolbox] rules allow, network only through the sandbox's local proxy (the [toolbox] network rules: host and port). no approval needed --- try this first. `filter`, `head` and `tail` trim only what you get: the human sees every line live, and the exit code stays the command's own. several commands go as separate lines of `command`: they run in succession and the run stops at the first failing top-level command (an `if`/loop condition or a `&&` chain does not trigger the stop; unset the ERR trap or set -e yourself to opt out). returns exit code plus stdout/stderr. avoid interactive commands. `$/` is the file tools' notation, not the shell's: in a command use a relative path or `$MS/`. with `unsandboxed: true` the commands run directly on the host with full access instead, and the human approves each call with y/N: only when the sandboxed call failed with 'Operation not permitted' (EPERM), or when you know you need network access or writes outside the current directory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "the shell command, or several on separate lines (later lines do not run after an earlier one fails)."
+          },
+          "timeout": {
+            "type": "integer",
+            "description": "seconds to wait before the command is killed (default 60)."
+          },
+          "filter": {
+            "type": "string",
+            "description": "optional regex: you get only the output lines that match, a count of the rest, and the last 20 lines when the command fails. use it for test runs and builds (e.g. '^test result|FAILED|panicked|^error') instead of piping through grep."
+          },
+          "head": {
+            "type": "integer",
+            "description": "optional positive integer: only the first N of the output lines you would otherwise get (all of them, or the `filter` matches), with a note where lines are left out. use it instead of piping through head."
+          },
+          "tail": {
+            "type": "integer",
+            "description": "optional positive integer: only the last N of the output lines you would otherwise get (all of them, or the `filter` matches), with a note where lines are left out. use it instead of piping through tail."
+          },
+          "unsandboxed": {
+            "type": "boolean",
+            "description": "true runs the commands on the host with no sandbox, and the human must approve the call with y/N. default false (sandboxed)."
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "run-safe-script",
+      "description": "run a trusted utility script (a curated safe script) by name: the fallback for one with no tool of its own yet, such as a script added mid-session. human-curated (shipped in the toolbox package, or global or microspace .microspace/safe-scripts/), not agent-editable, run on the host unsandboxed with no approval prompt --- prefer them over improvising the steps as unsandboxed run-shell commands. pass the script's published arguments in `arguments` (keyed by name); they arrive as --name flags, so never compose a command line or quote values yourself.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "the script's name: its file name, without the path or the extension."
+          },
+          "arguments": {
+            "type": "object",
+            "description": "the script's published arguments, keyed by name (its front matter's `args`); omitted entirely for a script that takes none.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "stdin": {
+            "type": "string",
+            "description": "standard input for the script; only for scripts whose front matter declares `stdin`."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "run-reported-script",
+      "description": "run a reported utility script (a curated reported script) by name: the fallback for one with no tool of its own yet, such as a script added mid-session. human-curated (global or microspace .microspace/reported-scripts/), not agent-editable, run on the host unsandboxed with no approval prompt, like safe scripts, but every run is recorded in the audit trail. pass the script's published arguments in `arguments` (keyed by name); they arrive as --name flags, so never compose a command line or quote values yourself.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "the script's name: its file name, without the path or the extension."
+          },
+          "arguments": {
+            "type": "object",
+            "description": "the script's published arguments, keyed by name (its front matter's `args`); omitted entirely for a script that takes none.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "stdin": {
+            "type": "string",
+            "description": "standard input for the script; only for scripts whose front matter declares `stdin`."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "run-unsafe-script",
+      "description": "run an untrusted utility script (a curated unsafe script) by name: the fallback for one with no tool of its own yet --- same shape as run-safe-script, but executed INSIDE the seatbelt sandbox, judged by the same kernel profile as run-shell. human-curated and not agent-editable; use it for scripts that only make sense with the sandbox's file/network rules applied (a test runner, a formatter). with `unsandboxed: true` the script runs on the host with NO sandbox instead, and the human approves each call with y/N: only when it needs to run outside the sandbox (its description or the microspace instructions say so, or the sandboxed call failed with EPERM and the fix belongs outside the sandbox rules) --- prefer it over composing the same invocation for an unsandboxed run-shell. pass the script's published arguments in `arguments` (keyed by name); they arrive as --name flags, so never compose a command line or quote values yourself.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "unsandboxed": {
+            "type": "boolean",
+            "description": "true runs the script on the host with no sandbox, and the human must approve the call with y/N. default false (sandboxed)."
+          },
+          "name": {
+            "type": "string",
+            "description": "the script's name: its file name, without the path or the extension."
+          },
+          "arguments": {
+            "type": "object",
+            "description": "the script's published arguments, keyed by name (its front matter's `args`); omitted entirely for a script that takes none.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "stdin": {
+            "type": "string",
+            "description": "standard input for the script; only for scripts whose front matter declares `stdin`."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ask-human",
+      "description": "ask the human to do something only a human can do --- edit files, run commands, or make judgement calls. their reply comes back to you verbatim.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "string",
+            "description": "what you need the human to do or report."
+          }
+        },
+        "required": [
+          "request"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "when": "a question for the human that yes, no or cancel answers",
+    "function": {
+      "name": "ask-yes-no",
+      "description": "ask the human a question that yes, no or cancel answers; they can tap a button on a phone or watch. the answer comes back as `yes`, `no` or `cancel`, with `: TEXT` after it when they add text. never for a security decision.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "the question, one that yes, no or cancel answers."
+          }
+        },
+        "required": [
+          "question"
+        ]
+      }
+    }
+  }
+]

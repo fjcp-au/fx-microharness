@@ -1,0 +1,437 @@
+=== args
+/
+=== exit
+0
+=== stdout
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/safe-scripts is writable under the sandbox rules --- a model-writable safe-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/safe-scripts.local is writable under the sandbox rules --- a model-writable safe-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/unsafe-scripts is writable under the sandbox rules --- a tampered unsafe-scripts/ script could spoof a tool result or its stated purpose (it still runs sandboxed); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/unsafe-scripts.local is writable under the sandbox rules --- a tampered unsafe-scripts/ script could spoof a tool result or its stated purpose (it still runs sandboxed); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/reported-scripts is writable under the sandbox rules --- a model-writable reported-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: microspace curated-script directory <ROOT>/ms/.microspace/reported-scripts.local is writable under the sandbox rules --- a model-writable reported-scripts/ dir is a sandbox escape (its scripts run unsandboxed with no approval); deny files-write there]
+[WARNING: <ROOT>/ms/.microspace/config.local.toml is writable under the sandbox rules (the rule allow files-write <ROOT>/ms/ in <ROOT>/xdg/fx-agents/microspace.local.toml) --- only the harness's own denies at the head of the chain keep a command from changing what the levels hold; close the rule]
+[WARNING: <ROOT>/ms/.microspace/config.toml is writable under the sandbox rules (the rule allow files-write <ROOT>/ms/ in <ROOT>/xdg/fx-agents/microspace.local.toml) --- only the harness's own denies at the head of the chain keep a command from changing what the levels hold; close the rule]
+slash commands:
+  /agent
+  /agent-archive
+  /agent-delete
+  /agent-new
+  /agent-relink
+  /agent-rename
+  /agent-restart
+  /agent-sleep
+  /agent-sleep-idle
+  /agent-wake
+  /attachments
+  /big-red-button
+  /bigredbutton
+  /bye
+  /claude-account
+  /context-clear
+  /context-compact
+  /emergency-off
+  /emergency-on
+  /exit
+  /file-edit
+  /file-view
+  /goodbye
+  /mail-deliver
+  /mail-mover-restart
+  /mail-recipient
+  /mcp-login
+  /mcp-logout
+  /microspace-list
+  /microspace-new
+  /model
+  /provider
+  /quit
+  /red-alert
+  /redalert
+  /remember
+  /resume-start
+  /role
+  /send-command
+  /star-off
+  /star-on
+  /stay-awake-off
+  /stay-awake-on
+  /stop-everything
+  /stopeverything
+  /tier
+  /version
+Bye
+
+=== stderr
+
+=== conversations
+[
+  [
+    {
+      "kind": "session",
+      "seq": 1,
+      "at": "<TS>",
+      "mica": "<VERSION>",
+      "core": "micro",
+      "provider": "fake"
+    },
+    {
+      "kind": "notice",
+      "seq": 2,
+      "at": "<TS>",
+      "text": "slash commands:",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 3,
+      "at": "<TS>",
+      "text": "  /agent",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 4,
+      "at": "<TS>",
+      "text": "  /agent-archive",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 5,
+      "at": "<TS>",
+      "text": "  /agent-delete",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 6,
+      "at": "<TS>",
+      "text": "  /agent-new",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 7,
+      "at": "<TS>",
+      "text": "  /agent-relink",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 8,
+      "at": "<TS>",
+      "text": "  /agent-rename",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 9,
+      "at": "<TS>",
+      "text": "  /agent-restart",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 10,
+      "at": "<TS>",
+      "text": "  /agent-sleep",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 11,
+      "at": "<TS>",
+      "text": "  /agent-sleep-idle",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 12,
+      "at": "<TS>",
+      "text": "  /agent-wake",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 13,
+      "at": "<TS>",
+      "text": "  /attachments",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 14,
+      "at": "<TS>",
+      "text": "  /big-red-button",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 15,
+      "at": "<TS>",
+      "text": "  /bigredbutton",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 16,
+      "at": "<TS>",
+      "text": "  /bye",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 17,
+      "at": "<TS>",
+      "text": "  /claude-account",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 18,
+      "at": "<TS>",
+      "text": "  /context-clear",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 19,
+      "at": "<TS>",
+      "text": "  /context-compact",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 20,
+      "at": "<TS>",
+      "text": "  /emergency-off",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 21,
+      "at": "<TS>",
+      "text": "  /emergency-on",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 22,
+      "at": "<TS>",
+      "text": "  /exit",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 23,
+      "at": "<TS>",
+      "text": "  /file-edit",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 24,
+      "at": "<TS>",
+      "text": "  /file-view",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 25,
+      "at": "<TS>",
+      "text": "  /goodbye",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 26,
+      "at": "<TS>",
+      "text": "  /mail-deliver",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 27,
+      "at": "<TS>",
+      "text": "  /mail-mover-restart",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 28,
+      "at": "<TS>",
+      "text": "  /mail-recipient",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 29,
+      "at": "<TS>",
+      "text": "  /mcp-login",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 30,
+      "at": "<TS>",
+      "text": "  /mcp-logout",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 31,
+      "at": "<TS>",
+      "text": "  /microspace-list",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 32,
+      "at": "<TS>",
+      "text": "  /microspace-new",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 33,
+      "at": "<TS>",
+      "text": "  /model",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 34,
+      "at": "<TS>",
+      "text": "  /provider",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 35,
+      "at": "<TS>",
+      "text": "  /quit",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 36,
+      "at": "<TS>",
+      "text": "  /red-alert",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 37,
+      "at": "<TS>",
+      "text": "  /redalert",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 38,
+      "at": "<TS>",
+      "text": "  /remember",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 39,
+      "at": "<TS>",
+      "text": "  /resume-start",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 40,
+      "at": "<TS>",
+      "text": "  /role",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 41,
+      "at": "<TS>",
+      "text": "  /send-command",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 42,
+      "at": "<TS>",
+      "text": "  /star-off",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 43,
+      "at": "<TS>",
+      "text": "  /star-on",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 44,
+      "at": "<TS>",
+      "text": "  /stay-awake-off",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 45,
+      "at": "<TS>",
+      "text": "  /stay-awake-on",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 46,
+      "at": "<TS>",
+      "text": "  /stop-everything",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 47,
+      "at": "<TS>",
+      "text": "  /stopeverything",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 48,
+      "at": "<TS>",
+      "text": "  /tier",
+      "voice": "plain"
+    },
+    {
+      "kind": "notice",
+      "seq": 49,
+      "at": "<TS>",
+      "text": "  /version",
+      "voice": "plain"
+    }
+  ]
+]
+=== requests
+[]
+=== tools-sent (names)
+[]
+=== usage
+[]
+=== log-events
+toolbox-identity
+toolbox-commands
+core
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+start-phase
+human-input

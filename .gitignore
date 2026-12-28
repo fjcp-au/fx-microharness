@@ -1,0 +1,22 @@
+/tmp/
+
+# cargo build output of a build run in this checkout
+/target/
+
+__pycache__/
+*.tmp
+*.profraw
+
+# macromail: per-machine, not committed
+/.microspace/mail/
+**/*.agent/conversation/
+**/*.agent/shells.json*
+**/*.agent/stopped.json*
+
+# extra engineers' git worktrees
+/worktrees/
+**/*.agent/reminders.json*
+
+# per-machine files
+.envrc
+.nova/

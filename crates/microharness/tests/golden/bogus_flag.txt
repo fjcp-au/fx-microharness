@@ -1,0 +1,37 @@
+=== args
+--bogus
+=== exit
+2
+=== stdout
+
+=== stderr
+usage: fx-microharness [-h] [-V] [-p NAME] [-m MODEL] [--cwd DIR] [--home DIR] [--anonymous] [--export-env]
+                        [--check] [--safe-mode [--provider-url URL --model MODEL]]
+                        [--file PATH --view VIEW] [--scratch [NAME]] [--name NAME] [--pin-provider NAME]
+                        [--pin-model MODEL] [--tier TIER] [--starter STARTER] [--role ROLE] [--log-level LEVEL] [NAME]
+       fx-microharness --set-default-provider NAME [--macrospace DIR]
+       fx-microharness --unset-default-provider [--macrospace DIR]
+       fx-microharness --add-claude-account NAME | --claude-account NAME | --remove-claude-account NAME
+       fx-microharness --claude-accounts [--json]
+       fx-microharness --delete-agent TARGET [--json]
+       fx-microharness --archive-agent TARGET [--by WHO] [--json]
+       fx-microharness --sweep-archive DAYS [--json]
+       fx-microharness --emergency-on|--emergency-off --agent TARGET [--by WHO] [--json]
+       fx-microharness --rename-agent TARGET NAME
+       fx-microharness --new-agent-from-copy PATH
+       fx-microharness --list-agents [--json]
+       fx-microharness --list-tools [--json]
+       fx-microharness --check-data [--microspace PATH]...
+       fx-microharness --check-clashes [--microspace PATH]...
+fx-microharness: error: unrecognized arguments: --bogus
+
+=== conversations
+[]
+=== requests
+[]
+=== tools-sent (names)
+[]
+=== usage
+[]
+=== log-events
+

@@ -1,0 +1,40 @@
+[package]
+name        = "microharness"
+description = "fx-microharness's shipped binaries: pure agent-core routers (the terminal UI is its own program, fx-microscope)"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[[bin]]
+name = "fx-microharness"
+path = "src/bin/fx-microharness.rs"
+
+[[bin]]
+name = "mica"
+path = "src/bin/mica.rs"
+
+[[bin]]
+name = "fx-microagent"
+path = "src/bin/fx-microagent.rs"
+
+[[bin]]
+name = "microagent"
+path = "src/bin/microagent.rs"
+
+[dependencies]
+microharness-core = { path = "../microharness-core" }
+
+[dev-dependencies]
+base64                = { workspace = true }
+libc                  = { workspace = true }
+microharness-config   = { workspace = true }
+microharness-core     = { path = "../microharness-core" }
+microprotocol         = { workspace = true }
+microprotocol-sandbox = { workspace = true }
+microprotocol-testkit = { workspace = true }
+microprotocol-util    = { workspace = true }
+regex                 = { workspace = true }
+serde_json            = { workspace = true }
+tempfile              = { workspace = true }

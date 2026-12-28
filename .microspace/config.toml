@@ -1,0 +1,17 @@
+format  = "fx-microspace-config"
+version = 2
+
+[toolbox]
+rules = [
+    # This repo's own writes: the manifest and the code. The shipped defaults (tier 1) cover the rest: AGENTS.md, rules/,
+    # skills/, transfer/, mail/ and the memory files of the config folder, docs/, README.md, tmp/ and .gitignore, TMPDIR,
+    # and the read-only rest of the config folder and of $/. Cargo's caches, ~/.rustup/ and crates.io are in the user's
+    # microspace.local.toml, for every microspace on this Mac
+    # the extra engineers' git worktrees (macrospace AGENTS.md): their code, docs and cargo target (tmp/target)
+    { action = "allow", op = "files-*",     path = "$/worktrees/"  },
+]
+
+[mail]
+# This microspace's mail, in .microspace/mail/: set up by `fx-macromail init` or `migrate`, and read by the mover at each start and restart.
+# The address other microspaces send to: lowercase letters and digits only.
+address = "miha"
