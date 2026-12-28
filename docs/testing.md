@@ -110,6 +110,7 @@ The built-in rules and the shipped denies are tested against the chain as writte
 - **The workflow** `.github/workflows/ci.yml` runs both partitions on a macOS runner, `inside` then `outside`, started by hand from the Actions tab
 - **The siblings** the outside tests need (microloop, microproxy, microtoolbox) are checked out beside the harness and built first, as `.microspace/release-gate.toml` does locally
 - **The MCP end-to-end tests** need `mcp-fixture-server` and an installed toolbox; the workflow builds both, and with `CI` set a test that would skip fails instead
+- **The `filter` input:** an optional nextest filter expression, passed as `-E` to both steps for a limited rerun; empty runs every test, and a filter that matches nothing in one partition passes it
 - **Xcode.app:** the runner's `/Applications/Xcode.app` is a link, so the workflow first swaps in the real folder; the planted-link guard (`docs/sandbox-design.md`) then stays quiet
 - **markdown-tools:** the workflow installs it with `uv tool install` from its public repo, for the shipped_reads test
 - **The local gate** `.microspace/release-gate.toml` stays as it is
