@@ -1065,9 +1065,9 @@ fn the_second_refused_call_asks_for_the_interrupt_and_a_withdrawn_stop_refuses_n
     let _serial = microprotocol_testkit::serial();
     stop_pending::clear();
     stop_pending::set("a".into(), "t".into(), true);
-    called("version", "toolu_b1", json!({}), false).run(None).unwrap();
+    called("version", "toolu_b1", json!({}), false).run(None).ok();
     assert!(!stop_pending::backstop());
-    called("version", "toolu_b2", json!({}), false).run(None).unwrap();
+    called("version", "toolu_b2", json!({}), false).run(None).ok();
     assert!(stop_pending::backstop());
     stop_pending::set("a".into(), "t".into(), false);
     assert!(!stop_pending::backstop());

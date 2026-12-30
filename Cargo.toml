@@ -20,11 +20,11 @@ repository   = "https://github.com/fjcp-au/fx-microharness"
 
 [workspace.dependencies]
 # the shared crates live in fx-microprotocol (checked out in `fx-agents/`), pinned to a release tag
-microprotocol         = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
-microprotocol-log     = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
-microprotocol-sandbox = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
-microprotocol-testkit = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
-microprotocol-util    = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol         = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", branch = "feat/stop-pending-line" }
+microprotocol-log     = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", branch = "feat/stop-pending-line" }
+microprotocol-sandbox = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", branch = "feat/stop-pending-line" }
+microprotocol-testkit = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", branch = "feat/stop-pending-line" }
+microprotocol-util    = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", branch = "feat/stop-pending-line" }
 
 # this workspace's own conversation store; another repo takes it by git tag: { git = "…/fx-microharness", tag = "v…" }
 microharness-config   = { path = "crates/microharness-config" }
