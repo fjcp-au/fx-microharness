@@ -1037,8 +1037,7 @@ use crate::cores::stop_pending;
 /// command never starts; a call that finishes after the flag rose keeps its result and gets the note
 #[test]
 fn a_pending_stop_refuses_a_call_not_started_and_notes_the_one_that_finished() {
-    let _c = ctx();
-    let _serial = microprotocol_testkit::serial();
+    let _c = ctx(); // holds the global serial lock
     stop_pending::clear();
     // running when the flag rises: it was started before, so its own result stands, with the note
     let running = called("version", "toolu_s1", json!({}), false);
@@ -1061,8 +1060,7 @@ fn a_pending_stop_refuses_a_call_not_started_and_notes_the_one_that_finished() {
 /// withdrawn flag refuses nothing
 #[test]
 fn the_second_refused_call_asks_for_the_interrupt_and_a_withdrawn_stop_refuses_nothing() {
-    let _c = ctx();
-    let _serial = microprotocol_testkit::serial();
+    let _c = ctx(); // holds the global serial lock
     stop_pending::clear();
     stop_pending::set("a".into(), "t".into(), true);
     called("version", "toolu_b1", json!({}), false).run(None).ok();
