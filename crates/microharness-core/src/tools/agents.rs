@@ -144,9 +144,9 @@ fn red_alert_definitions() -> Vec<Value> {
 fn stop_definitions() -> Vec<Value> {
     vec![
         json!({"type": "function", "function": {"name": "stop-agent-after-turn",
-            "description": "stop an agent of this macrospace when its current turn ends, under FXMacroscope: it finishes the turn, \
-                            then takes no more mail or messages until it is let carry on (carry-on-agent, by whoever stopped it) \
-                            or the user types to it. your own address is allowed: you stop after this turn. the harness decides who \
+            "description": "stop an agent of this macrospace after its current tool call ends, under FXMacroscope: a call running finishes, \
+                            the calls not yet started are refused, and it then takes no more mail or messages until it is let carry on (carry-on-agent, by whoever stopped it) \
+                            or the user types to it. your own address is allowed: you stop after this tool call. the harness decides who \
                             may stop whom and refuses the rest; an agent already stopped stays stopped by whoever stopped it first.",
             "parameters": {"type": "object", "properties": {
                 "agent": {"type": "string", "description": "the agent's macromail address, CODE/NAME (list-agents shows it)"}},
@@ -275,7 +275,7 @@ fn stop(name: &str, agent: Option<String>) -> ToolResult {
         ("CARRY ON AGENT", format!("lets {agent} carry on"), format!("{agent} carries on: it takes its waiting mail and messages again"))
     } else {
         ("STOP AGENT AFTER TURN", format!("stops {agent} after its turn"),
-         format!("{agent} stops when its current turn ends (at once, if it is idle); carry-on-agent lets it go on"))
+         format!("{agent} stops after its current tool call ends (at once, if it is idle); carry-on-agent lets it go on"))
     };
     events::emit(events::tool_banner(banner, agent.clone(), Attention::Plain));
     events::emit(Event::Narration { text: says });

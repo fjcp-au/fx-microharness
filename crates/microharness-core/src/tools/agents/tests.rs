@@ -449,7 +449,7 @@ fn a_stop_and_a_carry_on_send_their_lines_and_report_the_answer() {
     let f = fx_stop();
     f.harness(|line| vec![Request::StopAnswer { req: req_of(line), ok: true, detail: String::new() }]);
     let result = call("stop-agent-after-turn", json!({"agent": "miha/rev"}));
-    assert!(result.starts_with("miha/rev stops when its current turn ends"), "{result}");
+    assert!(result.starts_with("miha/rev stops after its current tool call ends"), "{result}");
     assert_eq!(f.sent(), vec![json!({"type": "stop-after-turn", "req": "toolu_1", "agent": "miha/rev"})]);
     f.harness(|line| vec![Request::StopAnswer { req: req_of(line), ok: true, detail: String::new() }]);
     let result = call("carry-on-agent", json!({"agent": "miha/rev"}));

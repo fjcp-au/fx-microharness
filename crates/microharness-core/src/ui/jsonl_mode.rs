@@ -169,6 +169,8 @@ fn hello_features(agent_shells: bool) -> Vec<String> {
         // the shells it brought back (item 105914)
         // MICA reads `harness-event` and puts its note in the next turn's context (`cores::harness_note`)
         microprotocol::ui_events::HELLO_FEATURE_HARNESS_EVENT.to_string(),
+        // MICA reads `stop-pending` and refuses the calls that have not started (`cores::stop_pending`)
+        microprotocol::ui_events::HELLO_FEATURE_STOP_PENDING.to_string(),
         // a line another agent sent (`by` on a `harness` line) runs as typed, past the limit's hold (`agent_command`)
         microprotocol::agents::HARNESS_FEATURE_AGENT_COMMAND_TARGET.to_string(),
         // MICA reads a mail nudge's `mail_ids` itself and shows the mail in the turn (`mail_prompt`, 114030 miha-1)

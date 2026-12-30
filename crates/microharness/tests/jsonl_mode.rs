@@ -215,7 +215,7 @@ fn the_hello_comes_first_and_startup_notices_are_events() {
     let hello_ui = hello["ui"].take(); // the paths vary: pin their shapes instead
     assert_eq!(hello, json!({"type": "hello", "protocol": 2, "version": env!("CARGO_PKG_VERSION"),
                              "features": ["editor-context", "pause", "unpause", "rename-agent", "stay-awake", "prepare-cold", "place", "harness-event",
-                                          "agent-command-target", "mail-in-prompt"], "ui": null}),
+                                          "stop-pending", "agent-command-target", "mail-in-prompt"], "ui": null}),
                "the hello's features (no shell-sandboxed or shells-resumed since 105914); no fenced_links, as the test \
                 microspace declares no path-only entry");
     assert_eq!(hello_ui["prompt_template"], settings_fixture()["prompt_template"]);

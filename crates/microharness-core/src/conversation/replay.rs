@@ -113,6 +113,9 @@ pub fn answer(request: Request) {
         // a note from the harness (mitp 8.10.0, docs/harness-event.md; the `hello` names `harness-event`): it rides on
         // the next tool result mid-turn, or opens the next turn's context; no answer, no replay
         Request::HarnessEvent { text } => crate::cores::harness_note::heard(text),
+        // a stop is pending (mitp 8.60.0, docs/agent-stop.md, "Reaching a running agent"; the `hello` names `stop-pending`):
+        // calls that have not started are refused, and a running one finishes; no answer, no replay
+        Request::StopPending { by, at, active } => crate::cores::stop_pending::set(by, at, active),
         // an OAuth MCP server's token (mitp 8.10.0, docs/mcp-client.md, "OAuth"): on to the toolbox, logged by size only
         Request::McpToken { server, authorization, state } => crate::mcp::oauth::token(server, authorization, state),
     }

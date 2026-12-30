@@ -597,6 +597,10 @@ fn pump_with(link: &mut Link, session: &mut Session, wait: &Wait, toolbox: Optio
         if *wait == Wait::TurnEnd && !interrupting && !shell_calls_in_flight() && microprotocol_util::take_abort() {
             interrupting = send(link, &json!({"type": "interrupt"}));
         }
+        // a stop pending that the model ignores (a second refused call): the turn is cut, once no call is in flight
+        if *wait == Wait::TurnEnd && !interrupting && !calls_in_flight() && super::stop_pending::backstop() {
+            interrupting = send(link, &json!({"type": "interrupt"}));
+        }
         while let Some(message) = toolbox.and_then(|t| t.try_recv().ok()) {
             match message {
                 FromToolbox::Message(m) => match m["type"].as_str().unwrap_or("") {
@@ -971,6 +975,10 @@ impl OneCall {
     /// run the call (made plain), or give its refusal
     fn run(&self, session: Option<&mut Session>) -> Result<ToolOutput, Fail> {
         let _direct = direct::mark(self.direct); // the runner request and an MCP call say so
+        // a stop is pending and this call has not started: refused, so the agent reports the stop (`cores::stop_pending`)
+        if let Some(stopped) = super::stop_pending::refusal() {
+            return Ok(ToolOutput::Text(stopped));
+        }
         match &self.refused {
             Some(refusal) => Ok(ToolOutput::Text(refusal.clone())),
             None => dispatch::run_normal(session, &dispatch::Normal { tool: self.name.clone(), unsandboxed: self.unsandboxed,
@@ -1052,6 +1060,8 @@ impl OneCall {
         let (text, urgent_ids) = urgent::attach(text);
         // and a harness note kept since the last result (a quit under way, say)
         let text = harness_note::attach(text);
+        // and the note of a stop pending, so the model sees it before its next call
+        let text = super::stop_pending::attach(text);
         // the text the model got, cut as a replay cuts it, for the client's details pane
         let (output, output_bytes) = events::tool_result_output(&text, config::cfg().conversation.replay_field_bytes);
         events::emit(Event::ToolResult { tool: name.clone(), ok: ok && !failed, summary, call: self.wire_call.clone(), output, output_bytes,
@@ -1209,6 +1219,7 @@ fn with_link<T>(session: &mut Session, f: impl FnOnce(&mut Link, &mut Session) -
 fn turn(session: &mut Session, request: Value, mail: &[tp::entry::Mail]) -> TurnEnd {
     microprotocol_util::take_abort(); // a stale ^C must not cancel this turn
     urgent::clear(); // nor a stale urgent-mail line ride on this turn's first result
+    super::stop_pending::new_turn(); // the refusals of the turn before are forgotten, the stop is not
     super::instructions::clear(); // nor a stale re-send of the instructions
     conversation::follow_package_at_turn_start(); // a package moved while the agent was idle, before the turn writes
     crate::tools::reminders::turn_started(); // a reminder's turn marks it ran, in the package where it is now
@@ -1234,6 +1245,7 @@ fn turn(session: &mut Session, request: Value, mail: &[tp::entry::Mail]) -> Turn
     cold::flush(); // the first request's cold-check, now the turn is over
     record::sync(); // the end of a turn, however it ended
     urgent::clear(); // a line still waiting: its mail is unread, and the end-of-turn nudge carries it
+    super::stop_pending::new_turn();
     super::instructions::clear(); // the next turn dumps the whole set after a compaction, so a re-send still waiting is dropped
     crate::progress::at_turn_end(); // a finished bar doesn't linger once the reply is given
     crate::conversation::follow_package(); // a package moved during the turn is found again by its stamp, before the home is read

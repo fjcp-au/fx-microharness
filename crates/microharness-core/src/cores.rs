@@ -29,6 +29,7 @@ pub mod output;
 pub mod prepare_cold;
 pub mod prompt_frame;
 pub mod spend;
+pub mod stop_pending;
 pub mod toolhost;
 pub mod urgent;
 pub mod usage_line;
