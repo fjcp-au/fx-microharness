@@ -545,8 +545,8 @@ dependencies = [
 
 [[package]]
 name = "microprotocol"
-version = "8.59.2"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?branch=feat%2Fstop-pending-line#377add0d1ace382770e1bf40befde6c744090a62"
+version = "8.60.0"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.60.0#43a8baf7f8e3157ae5d8ccb3914112b9e31df7fb"
 dependencies = [
  "microprotocol-util",
  "regex",
@@ -559,8 +559,8 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-log"
-version = "8.59.2"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?branch=feat%2Fstop-pending-line#377add0d1ace382770e1bf40befde6c744090a62"
+version = "8.60.0"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.60.0#43a8baf7f8e3157ae5d8ccb3914112b9e31df7fb"
 dependencies = [
  "libc",
  "microprotocol-util",
@@ -570,8 +570,8 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-sandbox"
-version = "8.59.2"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?branch=feat%2Fstop-pending-line#377add0d1ace382770e1bf40befde6c744090a62"
+version = "8.60.0"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.60.0#43a8baf7f8e3157ae5d8ccb3914112b9e31df7fb"
 dependencies = [
  "microprotocol-util",
  "regex",
@@ -584,8 +584,8 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-testkit"
-version = "8.59.2"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?branch=feat%2Fstop-pending-line#377add0d1ace382770e1bf40befde6c744090a62"
+version = "8.60.0"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.60.0#43a8baf7f8e3157ae5d8ccb3914112b9e31df7fb"
 dependencies = [
  "libc",
  "microprotocol-sandbox",
@@ -597,8 +597,8 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-util"
-version = "8.59.2"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?branch=feat%2Fstop-pending-line#377add0d1ace382770e1bf40befde6c744090a62"
+version = "8.60.0"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.60.0#43a8baf7f8e3157ae5d8ccb3914112b9e31df7fb"
 dependencies = [
  "libc",
  "rustix",
