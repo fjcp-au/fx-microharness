@@ -168,7 +168,7 @@ fn banner_of(tool: &str, line: &Value) -> (&'static str, String, String) {
              format!("starts agent {name} ({}, {}/{}) in {place}", text("role"), text("provider"), text("model")))
         }
         "list-agents" => ("LIST AGENTS", place.clone(), format!("lists the agents of {place}")),
-        "stop-agent-after-turn" => ("STOP AGENT AFTER TURN", agent.clone(), format!("stops {agent} after its turn")),
+        "stop-agent-after-turn" => ("STOP AGENT AFTER TURN", agent.clone(), format!("stops {agent} after its current tool call")),
         "carry-on-agent" => ("CARRY ON AGENT", agent.clone(), format!("lets {agent} carry on")),
         _ => {
             let said = said_of(line);

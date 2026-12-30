@@ -941,6 +941,8 @@ struct OneCall {
     started:   crate::wall_instant::WallInstant,
     /// the call asked for direct output: the human gets its card, the model a note (cores::direct)
     direct:    bool,
+    /// a pending stop refused the call (`cores::stop_pending`): its result is that text, with no stop note after it
+    stopped:   std::sync::Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl OneCall {
@@ -969,6 +971,7 @@ impl OneCall {
             call_id,
             started: crate::wall_instant::WallInstant::now(),
             direct: call["direct"].as_bool().unwrap_or(false),
+            stopped: Default::default(),
         }
     }
 
@@ -977,6 +980,7 @@ impl OneCall {
         let _direct = direct::mark(self.direct); // the runner request and an MCP call say so
         // a stop is pending and this call has not started: refused, so the agent reports the stop (`cores::stop_pending`)
         if let Some(stopped) = super::stop_pending::refusal() {
+            self.stopped.store(true, Ordering::SeqCst);
             return Ok(ToolOutput::Text(stopped));
         }
         match &self.refused {
@@ -1061,7 +1065,7 @@ impl OneCall {
         // and a harness note kept since the last result (a quit under way, say)
         let text = harness_note::attach(text);
         // and the note of a stop pending, so the model sees it before its next call
-        let text = super::stop_pending::attach(text);
+        let text = if self.stopped.load(Ordering::SeqCst) { text } else { super::stop_pending::attach(text) };
         // the text the model got, cut as a replay cuts it, for the client's details pane
         let (output, output_bytes) = events::tool_result_output(&text, config::cfg().conversation.replay_field_bytes);
         events::emit(Event::ToolResult { tool: name.clone(), ok: ok && !failed, summary, call: self.wire_call.clone(), output, output_bytes,

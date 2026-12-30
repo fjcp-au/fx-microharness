@@ -50,6 +50,4 @@ fn a_result_gets_the_stop_note_once_a_stop_is_pending_and_a_refusal_does_not() {
     assert_eq!(attach("built".into()), "built");
     set("a".into(), "t".into(), true);
     assert_eq!(attach("built".into()), "built\n\n[harness: stopped by a at t; no more calls will run: say you were stopped]");
-    let refused = refusal().expect("pending");
-    assert_eq!(attach(refused.clone()), refused);
 }

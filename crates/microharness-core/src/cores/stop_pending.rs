@@ -48,10 +48,11 @@ pub fn refusal() -> Option<String> {
     Some(format!("not run: stopped by {} at {}; make no more calls, say you were stopped", stop.by, stop.at))
 }
 
-/// `result` of a call that ran, with a note after it when a stop is pending, so the model knows before its next call
+/// `result` of a call that ran (not a refused one: the caller leaves that as it is), with a note after it when a stop
+/// is pending, so the model knows before its next call
 pub fn attach(result: String) -> String {
     match pending().as_ref() {
-        Some(stop) if !result.starts_with("not run:") => {
+        Some(stop) => {
             format!("{result}\n\n[harness: stopped by {} at {}; no more calls will run: say you were stopped]", stop.by, stop.at)
         }
         _ => result,

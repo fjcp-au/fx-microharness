@@ -279,7 +279,7 @@ fn each_relayed_line_shows_its_tool_s_banner_and_narration() {
                          plain("SLASH TOOL", r#"pause {"agent":"notes"}"#),
                          ("SLASH TOOL".to_string(), r#"nominate {"agent":"notes"}"#.to_string(), "stop".to_string())]);
     for narration in ["starts agent Rev One (review, glm/big) in this microspace", "lists the agents of the macrospace",
-                      "stops mitp/helper after its turn", "lets mitp/helper carry on", r#"asks to run agent-sleep: pause {"agent":"notes"}"#,
+                      "stops mitp/helper after its current tool call", "lets mitp/helper carry on", r#"asks to run agent-sleep: pause {"agent":"notes"}"#,
                       r#"asks to run mail-recipient: nominate {"agent":"notes"}"#] {
         assert!(recorded.iter().any(|l| l == narration), "{narration}: {recorded:?}");
     }

@@ -1030,3 +1030,47 @@ fn the_core_is_sent_the_compact_instructions_only_when_set() {
     assert_eq!(core_config(Core::Micro).compact_instructions.as_deref(), Some("Keep the file names."));
     assert_eq!(core_config(Core::Claude).compact_instructions.as_deref(), Some("Keep the file names."));
 }
+
+use crate::cores::stop_pending;
+
+/// a call that has not started while a stop is pending: its result is the refusal, with no stop note after it, and its
+/// command never starts; a call that finishes after the flag rose keeps its result and gets the note
+#[test]
+fn a_pending_stop_refuses_a_call_not_started_and_notes_the_one_that_finished() {
+    let _c = ctx();
+    let _serial = microprotocol_testkit::serial();
+    stop_pending::clear();
+    // running when the flag rises: it was started before, so its own result stands, with the note
+    let running = called("version", "toolu_s1", json!({}), false);
+    let first = running.run(None);
+    stop_pending::set("arch/tech-lead".into(), "12:03+11:00".into(), true);
+    let kept = running.finish(first);
+    assert!(model_text(&kept).ends_with("[harness: stopped by arch/tech-lead at 12:03+11:00; no more calls will run: say you were stopped]"),
+            "{}", model_text(&kept));
+    // not started yet: refused, and the refusal carries no note
+    let next = called("run-shell", "toolu_s2", json!({"command": "touch should-not-exist"}), false);
+    let refused = next.run(None);
+    assert!(matches!(&refused, Ok(ToolOutput::Text(t)) if t.starts_with("not run: stopped by arch/tech-lead at 12:03+11:00")));
+    let result = next.finish(refused);
+    assert!(!model_text(&result).contains("[harness:"), "{}", model_text(&result));
+    assert!(!std::path::Path::new("should-not-exist").exists(), "the refused command never started");
+    stop_pending::clear();
+}
+
+/// the second refused call in a turn asks for the interrupt (`pump_with` sends it once no call is in flight); a
+/// withdrawn flag refuses nothing
+#[test]
+fn the_second_refused_call_asks_for_the_interrupt_and_a_withdrawn_stop_refuses_nothing() {
+    let _c = ctx();
+    let _serial = microprotocol_testkit::serial();
+    stop_pending::clear();
+    stop_pending::set("a".into(), "t".into(), true);
+    called("version", "toolu_b1", json!({}), false).run(None).unwrap();
+    assert!(!stop_pending::backstop());
+    called("version", "toolu_b2", json!({}), false).run(None).unwrap();
+    assert!(stop_pending::backstop());
+    stop_pending::set("a".into(), "t".into(), false);
+    assert!(!stop_pending::backstop());
+    let ran = called("version", "toolu_b3", json!({}), false).run(None);
+    assert!(matches!(&ran, Ok(ToolOutput::Text(t)) if !t.starts_with("not run:")));
+}
