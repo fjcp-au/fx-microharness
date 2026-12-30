@@ -275,7 +275,7 @@ fn stop(name: &str, agent: Option<String>) -> ToolResult {
         ("CARRY ON AGENT", format!("lets {agent} carry on"), format!("{agent} carries on: it takes its waiting mail and messages again"))
     } else {
         ("STOP AGENT AFTER TURN", format!("stops {agent} after its turn"),
-         format!("{agent} stops after its current tool call ends (at once, if it is idle); carry-on-agent lets it go on"))
+         format!("{agent} stops when its current tool call ends (at once, if it is idle); carry-on-agent lets it go on"))
     };
     events::emit(events::tool_banner(banner, agent.clone(), Attention::Plain));
     events::emit(Event::Narration { text: says });
