@@ -458,7 +458,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "microharness"
-version = "3.117.1"
+version = "3.117.2"
 dependencies = [
  "base64 0.23.1",
  "libc",
@@ -475,7 +475,7 @@ dependencies = [
 
 [[package]]
 name = "microharness-config"
-version = "3.117.1"
+version = "3.117.2"
 dependencies = [
  "libc",
  "microharness-convos",
@@ -494,7 +494,7 @@ dependencies = [
 
 [[package]]
 name = "microharness-convos"
-version = "3.117.1"
+version = "3.117.2"
 dependencies = [
  "libc",
  "microprotocol",
@@ -508,7 +508,7 @@ dependencies = [
 
 [[package]]
 name = "microharness-core"
-version = "3.117.1"
+version = "3.117.2"
 dependencies = [
  "base64 0.23.1",
  "libc",
@@ -534,7 +534,7 @@ dependencies = [
 
 [[package]]
 name = "microharness-events"
-version = "3.117.1"
+version = "3.117.2"
 dependencies = [
  "microprotocol",
  "microprotocol-util",
