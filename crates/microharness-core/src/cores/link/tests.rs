@@ -1071,3 +1071,53 @@ fn the_second_refused_call_asks_for_the_interrupt_and_a_withdrawn_stop_refuses_n
     assert!(!stop_pending::backstop());
     assert_eq!(stop_pending::refusal(), None, "a call now would run: no refusal");
 }
+
+/// the stop tool called on the agent's own address: the stop line reaches the link while that call runs, so its own
+/// result (the agent's closing words come after it) carries the stop note, as any call that was running does
+#[test]
+fn a_self_stop_result_carries_the_stop_note_so_the_model_closes_with_it() {
+    let _c = ctx(); // holds the global serial lock
+    stop_pending::clear();
+    let own = called("stop-agent-after-turn", "toolu_self", json!({"agent": "miha/me"}), false);
+    let answer: Result<ToolOutput, Fail> = Ok(ToolOutput::Text("miha/me stops when its current tool call ends (at once, if it is idle); carry-on-agent lets it go on".into()));
+    stop_pending::set("miha/me".into(), "12:05+11:00".into(), true);
+    let result = own.finish(answer);
+    let text = model_text(&result);
+    assert!(text.starts_with("miha/me stops when its current tool call ends"), "{text}");
+    assert!(text.ends_with("[harness: stopped by miha/me at 12:05+11:00; no more calls will run: say you were stopped]"), "{text}");
+    stop_pending::clear();
+}
+
+/// `pump_with` sends one `{"type":"interrupt"}` to the core once a second call was refused and no call is in flight, and
+/// it does so only while a turn is awaited
+#[test]
+fn pump_with_sends_the_interrupt_after_a_second_refused_call() {
+    let _c = ctx(); // holds the global serial lock
+    let dir = tempfile::tempdir().unwrap();
+    let seen = dir.path().join("stdin.txt");
+    let run = |refused: usize| -> String {
+        stop_pending::clear();
+        stop_pending::set("arch/tech-lead".into(), "12:03+11:00".into(), true);
+        for n in 0..refused {
+            assert!(stop_pending::refusal().is_some(), "refusal {n}");
+        }
+        let mut child = std::process::Command::new("sh").arg("-c").arg(format!("cat > '{}'", seen.display()))
+            .stdin(std::process::Stdio::piped()).spawn().unwrap();
+        let stdin = child.stdin.take().unwrap();
+        let (tx, rx) = mpsc::channel();
+        tx.send(FromCore::Event(json!({"type": "turn_end", "outcome": "interrupted"}))).unwrap();
+        let mut link = Link { child, stdin, conversation: dir.path().to_path_buf(), core: Core::Micro, events: rx,
+                              key: String::new(), compact_account: false };
+        let mut session = Session::default();
+        let pumped = pump_with(&mut link, &mut session, &Wait::TurnEnd, None);
+        assert!(matches!(pumped, Pumped::TurnEnd(ref outcome, None) if outcome == "interrupted"));
+        let Link { mut child, stdin, .. } = link;
+        drop(stdin);
+        child.wait().unwrap();
+        stop_pending::clear();
+        std::fs::read_to_string(&seen).unwrap()
+    };
+    let sent: Vec<Value> = run(2).lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+    assert_eq!(sent, vec![json!({"type": "interrupt"})], "the second refusal cuts the turn, once");
+    assert_eq!(run(1), "", "one refusal is only a refusal: the model may still say it was stopped");
+}
