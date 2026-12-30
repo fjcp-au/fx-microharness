@@ -144,9 +144,9 @@ fn red_alert_definitions() -> Vec<Value> {
 fn stop_definitions() -> Vec<Value> {
     vec![
         json!({"type": "function", "function": {"name": "stop-agent-after-turn",
-            "description": "stop an agent of this macrospace after its current tool call ends, under FXMacroscope: a call running finishes, \
-                            the calls not yet started are refused, and it then takes no more mail or messages until it is let carry on (carry-on-agent, by whoever stopped it) \
-                            or the user types to it. your own address is allowed: you stop after this tool call. the harness decides who \
+            "description": "stop an agent of this macrospace after its current tool call ends, under FXMacroscope: a call already running finishes, \
+                            then it makes no more calls and reports the stop, and takes no more mail or messages until it is let carry on (carry-on-agent, by whoever stopped it) \
+                            or the human types to it. your own address is allowed: you stop after your current tool call ends. the harness decides who \
                             may stop whom and refuses the rest; an agent already stopped stays stopped by whoever stopped it first.",
             "parameters": {"type": "object", "properties": {
                 "agent": {"type": "string", "description": "the agent's macromail address, CODE/NAME (list-agents shows it)"}},
